@@ -63,9 +63,7 @@ class _PriceAlertsScreenState extends State<PriceAlertsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Arifa za Bei za Masoko'),
-      ),
+      appBar: AppBar(title: const Text('Arifa za Bei za Masoko')),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'add-price-alert-fab',
         onPressed: _addNewAlert,
@@ -122,10 +120,7 @@ class _PriceAlertsScreenState extends State<PriceAlertsScreen> {
           const SizedBox(height: AppSpacing.md),
 
           for (var i = 0; i < _alerts.length; i++) ...[
-            _AlertCard(
-              alert: _alerts[i],
-              onToggle: () => _toggleAlert(i),
-            ),
+            _AlertCard(alert: _alerts[i], onToggle: () => _toggleAlert(i)),
             const SizedBox(height: AppSpacing.md),
           ],
         ],
@@ -152,7 +147,9 @@ class _AlertCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(AppSpacing.sm),
             decoration: BoxDecoration(
-              color: alert.active ? AppColors.successSoft : AppColors.surfaceAlt,
+              color: alert.active
+                  ? AppColors.successSoft
+                  : AppColors.surfaceAlt,
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -182,7 +179,8 @@ class _AlertCard extends StatelessWidget {
                 Row(
                   children: [
                     MkPill(
-                      label: 'Lengo: ${alert.condition} ${formatTsh(alert.targetPrice)}',
+                      label:
+                          'Lengo: ${alert.condition} ${formatTsh(alert.targetPrice)}',
                       foreground: AppColors.primaryDark,
                       background: AppColors.primarySoft,
                     ),
@@ -226,7 +224,8 @@ class _NewAlertSheetState extends State<_NewAlertSheet> {
   }
 
   void _save() {
-    final price = double.tryParse(_targetPrice.text.replaceAll(',', '').trim()) ?? 0;
+    final price =
+        double.tryParse(_targetPrice.text.replaceAll(',', '').trim()) ?? 0;
     if (_cropName.text.trim().isEmpty || price <= 0) {
       showAppSnack(context, 'Weka jina la zao na bei sahihi', isError: true);
       return;
@@ -271,20 +270,32 @@ class _NewAlertSheetState extends State<_NewAlertSheet> {
             const SizedBox(height: AppSpacing.lg),
             TextField(
               controller: _cropName,
-              decoration: const InputDecoration(labelText: 'Zao (k.m. Mahindi, Nyanya)'),
+              decoration: const InputDecoration(
+                labelText: 'Zao (k.m. Mahindi, Nyanya)',
+              ),
             ),
             const SizedBox(height: AppSpacing.md),
             TextField(
               controller: _market,
-              decoration: const InputDecoration(labelText: 'Soko Linalofuatiliwa'),
+              decoration: const InputDecoration(
+                labelText: 'Soko Linalofuatiliwa',
+              ),
             ),
             const SizedBox(height: AppSpacing.md),
             DropdownButtonFormField<String>(
               initialValue: _condition,
-              decoration: const InputDecoration(labelText: 'Niarifu bei ikiwa:'),
+              decoration: const InputDecoration(
+                labelText: 'Niarifu bei ikiwa:',
+              ),
               items: const [
-                DropdownMenuItem(value: 'inapozidi', child: Text('Inapozidi (Bei ikipanda)')),
-                DropdownMenuItem(value: 'inapopungua', child: Text('Inapopungua (Bei ikishuka)')),
+                DropdownMenuItem(
+                  value: 'inapozidi',
+                  child: Text('Inapozidi (Bei ikipanda)'),
+                ),
+                DropdownMenuItem(
+                  value: 'inapopungua',
+                  child: Text('Inapopungua (Bei ikishuka)'),
+                ),
               ],
               onChanged: (val) {
                 if (val != null) setState(() => _condition = val);
@@ -294,7 +305,9 @@ class _NewAlertSheetState extends State<_NewAlertSheet> {
             TextField(
               controller: _targetPrice,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Kiwango cha Bei (Tsh)'),
+              decoration: const InputDecoration(
+                labelText: 'Kiwango cha Bei (Tsh)',
+              ),
             ),
             const SizedBox(height: AppSpacing.xl),
             MkButton(

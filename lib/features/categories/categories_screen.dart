@@ -48,7 +48,9 @@ class CategoriesScreen extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.page,
+                ),
                 child: MkSearchLauncher(
                   onTap: () => pushScreen(context, const SearchScreen()),
                   hint: 'Tafuta kategoria, zao au bidhaa',
@@ -56,13 +58,14 @@ class CategoriesScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.xl),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.page,
+                ),
                 child: GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: categories.length,
-                  gridDelegate:
-                      const SliverGridDelegateWithMaxCrossAxisExtent(
+                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                     maxCrossAxisExtent: 220,
                     mainAxisSpacing: AppSpacing.md,
                     crossAxisSpacing: AppSpacing.md,
@@ -74,7 +77,9 @@ class CategoriesScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.xxl),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.page,
+                ),
                 child: MkCard(
                   onTap: () => pushScreen(context, const GuidesScreen()),
                   color: AppColors.primaryDeep,
@@ -123,7 +128,9 @@ class CategoriesScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.md),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.page,
+                ),
                 child: MkCard(
                   onTap: () => pushScreen(context, const PricesScreen()),
                   shadow: AppShadows.soft,
@@ -174,7 +181,12 @@ class CategoriesScreen extends StatelessWidget {
 
 /// Image-backed category card used on the category grid.
 class CategoryTile extends StatelessWidget {
-  const CategoryTile({super.key, required this.category, this.width, this.height});
+  const CategoryTile({
+    super.key,
+    required this.category,
+    this.width,
+    this.height,
+  });
 
   final AgriCategory category;
   final double? width;
@@ -187,10 +199,8 @@ class CategoryTile extends StatelessWidget {
       height: height,
       child: MkCard(
         padding: EdgeInsets.zero,
-        onTap: () => pushScreen(
-          context,
-          CategoryDetailScreen(categoryId: category.id),
-        ),
+        onTap: () =>
+            pushScreen(context, CategoryDetailScreen(categoryId: category.id)),
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -217,7 +227,11 @@ class CategoryTile extends StatelessWidget {
                   color: Colors.white.withValues(alpha: 0.9),
                   borderRadius: BorderRadius.circular(AppRadius.sm),
                 ),
-                child: Icon(category.icon, size: 19, color: AppColors.primaryDark),
+                child: Icon(
+                  category.icon,
+                  size: 19,
+                  color: AppColors.primaryDark,
+                ),
               ),
             ),
             Positioned(

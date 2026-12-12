@@ -13,8 +13,7 @@ const cropBudgetsSeed = [
     yieldUnit: 'gunia (100kg)',
     defaultMarketPricePerUnit: 68000,
     durationMonths: 4,
-    aiAdvice:
-        'Tumia mbegu chotara zilizothibitishwa (k.m. SC 719, DK 8031). Panda kwa nafasi ya 75cm kwa 25cm. Weka DAP wakati wa kupanda na UREA wiki ya 4.',
+    aiAdvice: 'Tumia mbegu chotara zilizothibitishwa (k.m. SC 719, DK 8031). Panda kwa nafasi ya 75cm kwa 25cm. Weka DAP wakati wa kupanda na UREA wiki ya 4.',
   ),
   CropBudgetTemplate(
     id: 'crop-nyanya',
@@ -28,8 +27,7 @@ const cropBudgetsSeed = [
     yieldUnit: 'tenga (crater)',
     defaultMarketPricePerUnit: 25000,
     durationMonths: 3,
-    aiAdvice:
-        'Zao lenye faida kubwa lakini linahitaji uangalizi wa karibu wa magonjwa ya ukungu (blight) na funza wa vitumba. Hakikisha umeweka mifumo thabiti ya umwagiliaji.',
+    aiAdvice: 'Zao lenye faida kubwa lakini linahitaji uangalizi wa karibu wa magonjwa ya ukungu (blight) na funza wa vitumba. Hakikisha umeweka mifumo thabiti ya umwagiliaji.',
   ),
   CropBudgetTemplate(
     id: 'crop-vitunguu',
@@ -43,8 +41,7 @@ const cropBudgetsSeed = [
     yieldUnit: 'gunia (100kg)',
     defaultMarketPricePerUnit: 120000,
     durationMonths: 4,
-    aiAdvice:
-        'Vitunguu vina soko imara hasa mwezi Desemba hadi Machi. Epuka umwagiliaji kupita kiasi wiki 2 kabla ya kuvuna ili vikae muda mrefu bila kuoza.',
+    aiAdvice: 'Vitunguu vina soko imara hasa mwezi Desemba hadi Machi. Epuka umwagiliaji kupita kiasi wiki 2 kabla ya kuvuna ili vikae muda mrefu bila kuoza.',
   ),
   CropBudgetTemplate(
     id: 'crop-alizeti',
@@ -58,8 +55,7 @@ const cropBudgetsSeed = [
     yieldUnit: 'gunia (65kg)',
     defaultMarketPricePerUnit: 52000,
     durationMonths: 4,
-    aiAdvice:
-        'Alizeti inavumilia ukame na inahitaji gharama nafuu ukilinganisha na mazao mengine. Soko la viwanda vya mafuta ni la uhakika.',
+    aiAdvice: 'Alizeti inavumilia ukame na inahitaji gharama nafuu ukilinganisha na mazao mengine. Soko la viwanda vya mafuta ni la uhakika.',
   ),
   CropBudgetTemplate(
     id: 'crop-mpunga',
@@ -73,8 +69,7 @@ const cropBudgetsSeed = [
     yieldUnit: 'gunia (100kg)',
     defaultMarketPricePerUnit: 85000,
     durationMonths: 5,
-    aiAdvice:
-        'Panda kwa mistari ili kupunguza msongamano na kuongeza mashina yenye afya. Vuna mapema mmea ukianza kubadilika rangi ya manjano ili kuzuia upotevu.',
+    aiAdvice: 'Panda kwa mistari ili kupunguza msongamano na kuongeza mashina yenye afya. Vuna mapema mmea ukianza kubadilika rangi ya manjano ili kuzuia upotevu.',
   ),
 ];
 
@@ -90,12 +85,9 @@ const cropPestsDiseasesSeed = [
       'Uchafu kama pumba (frass) ndani ya kiini cha mmea',
       'Kukatika au kuanguka kwa shina la katikati',
     ],
-    solutionChemical:
-        'Pulizia Emamectin Benzoate (Belt/Match) au Chlorantraniliprole majira ya asubuhi au jioni sana kwenye kiini.',
-    solutionOrganic:
-        'Nyunyizia unga wa majivu safi yaliyochanganywa na pilipili manga kwenye kiini, au mwarobaini.',
-    preventionTip:
-        'Panda mapema mara mvua za kwanza zikinyesha na kagua shamba mara mbili kwa wiki.',
+    solutionChemical: 'Pulizia Emamectin Benzoate (Belt/Match) au Chlorantraniliprole majira ya asubuhi au jioni sana kwenye kiini.',
+    solutionOrganic: 'Nyunyizia unga wa majivu safi yaliyochanganywa na pilipili manga kwenye kiini, au mwarobaini.',
+    preventionTip: 'Panda mapema mara mvua za kwanza zikinyesha na kagua shamba mara mbili kwa wiki.',
     imageAsset: 'assets/images/cereals.jpg',
   ),
   CropPestDisease(
@@ -109,12 +101,9 @@ const cropPestsDiseasesSeed = [
       'Majani kukauka haraka kama yamemwagiwa maji ya moto',
       'Madoa magumu ya kahawia kwenye matunda ya nyanya',
     ],
-    solutionChemical:
-        'Tumia dawa za kuzuia zenye Mancozeb mapema, na zenye Metalaxyl au Ridomil wakati ugonjwa unapoanza.',
-    solutionOrganic:
-        'Dawa asili ya mwarobaini iliyochanganywa na sabuni laini ya maji; ng’oa mimea iliyoathirika sana uichome moto.',
-    preventionTip:
-        'Punguza majani ya chini ili kuruhusu hewa kupita, na epuka kumwagia maji majani moja kwa moja.',
+    solutionChemical: 'Tumia dawa za kuzuia zenye Mancozeb mapema, na zenye Metalaxyl au Ridomil wakati ugonjwa unapoanza.',
+    solutionOrganic: 'Dawa asili ya mwarobaini iliyochanganywa na sabuni laini ya maji; ng’oa mimea iliyoathirika sana uichome moto.',
+    preventionTip: 'Punguza majani ya chini ili kuruhusu hewa kupita, na epuka kumwagia maji majani moja kwa moja.',
     imageAsset: 'assets/images/vegetables.jpg',
   ),
   CropPestDisease(
@@ -128,12 +117,9 @@ const cropPestsDiseasesSeed = [
       'Tundu ndogo sana zenye weusi karibu na kikonyo cha nyanya',
       'Matunda kuoza kabla ya kuiva',
     ],
-    solutionChemical:
-        'Pulizia Coragen au Radiant kwa mzunguko sahihi kuzuia mdudu kuwa sugu.',
-    solutionOrganic:
-        'Tumia mitego ya mwanga (light traps) na mitego ya pheromone kukamata vipepeo dume usiku.',
-    preventionTip:
-        'Safisha magugu yanayozunguka shamba na usitupe matunda yaliyoharibika shambani.',
+    solutionChemical: 'Pulizia Coragen au Radiant kwa mzunguko sahihi kuzuia mdudu kuwa sugu.',
+    solutionOrganic: 'Tumia mitego ya mwanga (light traps) na mitego ya pheromone kukamata vipepeo dume usiku.',
+    preventionTip: 'Safisha magugu yanayozunguka shamba na usitupe matunda yaliyoharibika shambani.',
     imageAsset: 'assets/images/vegetables.jpg',
   ),
   CropPestDisease(
@@ -147,12 +133,9 @@ const cropPestsDiseasesSeed = [
       'Mmea kudumaa na kutotoa mahindi yenye uzito',
       'Majani kuwa membamba na yasiyo na nguvu',
     ],
-    solutionChemical:
-        'Dhibiti wadudu warukao (leafhoppers) wanaoeneza ugonjwa kwa kutumia Imidacloprid.',
-    solutionOrganic:
-        'Mimea iliyoathirika inapaswa kung’olewa mara moja na kuchomwa nje ya shamba.',
-    preventionTip:
-        'Panda mbegu zinazovumilia ugonjwa wa milia (streak resistant varieties).',
+    solutionChemical: 'Dhibiti wadudu warukao (leafhoppers) wanaoeneza ugonjwa kwa kutumia Imidacloprid.',
+    solutionOrganic: 'Mimea iliyoathirika inapaswa kung’olewa mara moja na kuchomwa nje ya shamba.',
+    preventionTip: 'Panda mbegu zinazovumilia ugonjwa wa milia (streak resistant varieties).',
     imageAsset: 'assets/images/cereals.jpg',
   ),
   CropPestDisease(
@@ -166,12 +149,9 @@ const cropPestsDiseasesSeed = [
       'Majani kuvunjika na ncha zake kukauka',
       'Vitunguu kuwa vidogo na kutoota vizuri',
     ],
-    solutionChemical:
-        'Nyunyizia Chlorothalonil au Copper Oxychloride kila baada ya siku 10-14 kipindi cha unyevunyevu.',
-    solutionOrganic:
-        'Mchanganyiko wa majivu na kitunguu saumu kilichosagwa hupunguza kasi ya ukungu.',
-    preventionTip:
-        'Mzunguko wa mazao (crop rotation) usiopanda mazao ya jamii ya vitunguu kwa miaka 2 mfululizo.',
+    solutionChemical: 'Nyunyizia Chlorothalonil au Copper Oxychloride kila baada ya siku 10-14 kipindi cha unyevunyevu.',
+    solutionOrganic: 'Mchanganyiko wa majivu na kitunguu saumu kilichosagwa hupunguza kasi ya ukungu.',
+    preventionTip: 'Mzunguko wa mazao (crop rotation) usiopanda mazao ya jamii ya vitunguu kwa miaka 2 mfululizo.',
     imageAsset: 'assets/images/vegetables.jpg',
   ),
 ];
@@ -196,7 +176,11 @@ const agroDealersSeed = [
     district: 'Mbeya Mjini',
     phone: '0767 987 654',
     location: 'Mwanjelwa, Karibu na kituo cha mabasi',
-    specialties: ['Mbegu za Mpunga & Mahindi', 'Mbolea ya Minjingu', 'Mifumo ya Matone'],
+    specialties: [
+      'Mbegu za Mpunga & Mahindi',
+      'Mbolea ya Minjingu',
+      'Mifumo ya Matone',
+    ],
     verified: true,
   ),
   AgroDealer(
@@ -207,7 +191,11 @@ const agroDealersSeed = [
     district: 'Kilosa',
     phone: '0713 555 123',
     location: 'Ofisi ya Kilimo ya Kata, Dumila',
-    specialties: ['Ushauri wa Mahindi & Mpunga', 'Kupima Udongo', 'Ratiba ya Viuatilifu'],
+    specialties: [
+      'Ushauri wa Mahindi & Mpunga',
+      'Kupima Udongo',
+      'Ratiba ya Viuatilifu',
+    ],
     verified: true,
   ),
   AgroDealer(

@@ -43,14 +43,23 @@ String initialsOf(String name) {
   if (parts.length == 1) {
     return parts.first.substring(0, 1).toUpperCase();
   }
-  return (parts.first.substring(0, 1) + parts[1].substring(0, 1))
-      .toUpperCase();
+  return (parts.first.substring(0, 1) + parts[1].substring(0, 1)).toUpperCase();
 }
 
 String todayLabel() {
   const months = [
-    'Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun',
-    'Jul', 'Ago', 'Sep', 'Okt', 'Nov', 'Des',
+    'Jan',
+    'Feb',
+    'Mac',
+    'Apr',
+    'Mei',
+    'Jun',
+    'Jul',
+    'Ago',
+    'Sep',
+    'Okt',
+    'Nov',
+    'Des',
   ];
   final now = DateTime.now();
   return '${now.day} ${months[now.month - 1]} ${now.year}';

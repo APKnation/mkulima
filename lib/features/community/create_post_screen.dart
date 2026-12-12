@@ -91,10 +91,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(state.user.name, style: AppText.bodyStrong),
-                    Text(
-                      'Inaonekana kwa wakulima wote',
-                      style: AppText.small,
-                    ),
+                    Text('Inaonekana kwa wakulima wote', style: AppText.small),
                   ],
                 ),
               ),
@@ -146,7 +143,8 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                     ),
                   ),
                 ),
-                if (value != _types.last.$1) const SizedBox(width: AppSpacing.sm),
+                if (value != _types.last.$1)
+                  const SizedBox(width: AppSpacing.sm),
               ],
             ],
           ),
@@ -172,8 +170,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
             maxLength: 600,
             textCapitalization: TextCapitalization.sentences,
             decoration: const InputDecoration(
-              hintText:
-                  'Eleza swali lako au shiriki uzoefu wako kwa undani...',
+              hintText: 'Eleza swali lako au shiriki uzoefu wako kwa undani...',
               alignLabelWithHint: true,
             ),
           ),

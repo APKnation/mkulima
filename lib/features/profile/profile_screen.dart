@@ -68,10 +68,7 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      FarmerAvatar(
-                        initials: initialsOf(user.name),
-                        size: 62,
-                      ),
+                      FarmerAvatar(initials: initialsOf(user.name), size: 62),
                       const SizedBox(width: AppSpacing.lg),
                       Expanded(
                         child: Column(
@@ -171,8 +168,7 @@ class ProfileScreen extends StatelessWidget {
                     label: 'Bidhaa zangu',
                     icon: Icons.inventory_2_outlined,
                     color: AppColors.accent,
-                    onTap: () =>
-                        pushScreen(context, const MyListingsScreen()),
+                    onTap: () => pushScreen(context, const MyListingsScreen()),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
@@ -263,7 +259,8 @@ class ProfileScreen extends StatelessWidget {
                     color: AppColors.accent,
                     title: 'Risiti za Mauzo (Ledger)',
                     subtitle: 'Toa risiti za kidijitali na fuatilia mauzo',
-                    onTap: () => pushScreen(context, const AgriReceiptsScreen()),
+                    onTap: () =>
+                        pushScreen(context, const AgriReceiptsScreen()),
                   ),
                   const Divider(),
                   _MenuTile(
@@ -279,7 +276,8 @@ class ProfileScreen extends StatelessWidget {
                     color: const Color(0xFF00806A),
                     title: 'Usafirishaji na Maghala',
                     subtitle: 'Madereva wa mizigo na hifadhi ya mazao',
-                    onTap: () => pushScreen(context, const AgriLogisticsScreen()),
+                    onTap: () =>
+                        pushScreen(context, const AgriLogisticsScreen()),
                   ),
                   const Divider(),
                   _MenuTile(
@@ -287,7 +285,8 @@ class ProfileScreen extends StatelessWidget {
                     color: AppColors.accent,
                     title: 'Kikokotoo cha Faida',
                     subtitle: 'Hesabu gharama na faida tarajiwa ya kilimo',
-                    onTap: () => pushScreen(context, const CropCalculatorScreen()),
+                    onTap: () =>
+                        pushScreen(context, const CropCalculatorScreen()),
                   ),
                   const Divider(),
                   _MenuTile(
@@ -295,7 +294,8 @@ class ProfileScreen extends StatelessWidget {
                     color: AppColors.danger,
                     title: 'Utambuzi wa Magonjwa',
                     subtitle: 'Dalili, tiba asili na dawa za kilimo',
-                    onTap: () => pushScreen(context, const PestDiagnosisScreen()),
+                    onTap: () =>
+                        pushScreen(context, const PestDiagnosisScreen()),
                   ),
                   const Divider(),
                   _MenuTile(
@@ -303,7 +303,8 @@ class ProfileScreen extends StatelessWidget {
                     color: AppColors.primaryDark,
                     title: 'Kalenda ya Shamba',
                     subtitle: 'Ratiba ya mbolea, palizi na mavuno',
-                    onTap: () => pushScreen(context, const FarmCalendarScreen()),
+                    onTap: () =>
+                        pushScreen(context, const FarmCalendarScreen()),
                   ),
                   const Divider(),
                   _MenuTile(
@@ -311,15 +312,15 @@ class ProfileScreen extends StatelessWidget {
                     color: AppColors.info,
                     title: 'Wauzaji & Maafisa Ugani',
                     subtitle: 'Wataalamu na maduka ya pembejeo',
-                    onTap: () => pushScreen(context, const AgroDirectoryScreen()),
+                    onTap: () =>
+                        pushScreen(context, const AgroDirectoryScreen()),
                   ),
                   const Divider(),
                   _MenuTile(
                     icon: Icons.agriculture_rounded,
                     color: AppColors.primary,
                     title: 'Shamba langu',
-                    subtitle:
-                        '${farm.name} · Hekta ${farm.sizeHa}',
+                    subtitle: '${farm.name} · Hekta ${farm.sizeHa}',
                     onTap: () => pushScreen(context, const FarmScreen()),
                   ),
                   const Divider(),
@@ -328,8 +329,7 @@ class ProfileScreen extends StatelessWidget {
                     color: AppColors.accent,
                     title: 'Bidhaa zangu',
                     subtitle: '${state.myListings.length} zimetangazwa',
-                    onTap: () =>
-                        pushScreen(context, const MyListingsScreen()),
+                    onTap: () => pushScreen(context, const MyListingsScreen()),
                   ),
                   const Divider(),
                   _MenuTile(
@@ -392,10 +392,8 @@ class ProfileScreen extends StatelessWidget {
                     color: AppColors.info,
                     title: 'Msaada',
                     subtitle: 'Maswali yanayoulizwa mara kwa mara',
-                    onTap: () => showAppSheet(
-                      context,
-                      child: const _HelpSheet(),
-                    ),
+                    onTap: () =>
+                        showAppSheet(context, child: const _HelpSheet()),
                   ),
                 ],
               ),
@@ -409,8 +407,7 @@ class ProfileScreen extends StatelessWidget {
                 final confirmed = await showConfirmDialog(
                   context,
                   title: 'Toka kwenye akaunti?',
-                  message:
-                      'Utahitaji kuingia tena kwa namba yako ya simu ili kuendelea.',
+                  message: 'Utahitaji kuingia tena kwa namba yako ya simu ili kuendelea.',
                   confirmLabel: 'Toka',
                   destructive: true,
                 );
@@ -422,10 +419,7 @@ class ProfileScreen extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             Center(
-              child: Text(
-                'Mkulima App · Toleo 1.0.0',
-                style: AppText.small,
-              ),
+              child: Text('Mkulima App · Toleo 1.0.0', style: AppText.small),
             ),
           ],
         ),
@@ -469,10 +463,7 @@ class _StatCard extends StatelessWidget {
             child: Icon(icon, size: 18, color: color),
           ),
           const SizedBox(height: AppSpacing.xs),
-          Text(
-            value,
-            style: AppText.h2.copyWith(color: AppColors.primaryDark),
-          ),
+          Text(value, style: AppText.h2.copyWith(color: AppColors.primaryDark)),
           const SizedBox(height: 2),
           Text(
             label,
@@ -648,19 +639,19 @@ class _HelpSheet extends StatelessWidget {
   static const _faqs = [
     (
       'Jinsi ya kutangaza bidhaa?',
-      'Nenda kwenye kichupo cha Soko kisha gusa "Tangaza bidhaa". Weka taarifa sahihi ili wanunuzi wakupate.'
+      'Nenda kwenye kichupo cha Soko kisha gusa "Tangaza bidhaa". Weka taarifa sahihi ili wanunuzi wakupate.',
     ),
     (
       'Bei za soko zinatoka wapi?',
-      'Bei zilizothibitishwa hutoka kwa maafisa wa soko. Bei elekezi zinaonyeshwa waziwazi na hazipaswi kuchukuliwa kama bei rasmi.'
+      'Bei zilizothibitishwa hutoka kwa maafisa wa soko. Bei elekezi zinaonyeshwa waziwazi na hazipaswi kuchukuliwa kama bei rasmi.',
     ),
     (
       'Naweza kutumia bila mtandao?',
-      'Miongozo ya kilimo inahifadhiwa kwenye kifaa. Bidhaa na bei zinahitaji mtandao ili kupata taarifa mpya.'
+      'Miongozo ya kilimo inahifadhiwa kwenye kifaa. Bidhaa na bei zinahitaji mtandao ili kupata taarifa mpya.',
     ),
     (
       'Jinsi ya kuwasiliana na msaada?',
-      'Tuma barua pepe kwa msaada@mkulima.co.tz au piga 0800 123 456 (bila malipo).'
+      'Tuma barua pepe kwa msaada@mkulima.co.tz au piga 0800 123 456 (bila malipo).',
     ),
   ];
 

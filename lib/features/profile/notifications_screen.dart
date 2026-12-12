@@ -9,20 +9,20 @@ class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
 
   static IconData _icon(String type) => switch (type) {
-        'bei' => Icons.show_chart_rounded,
-        'ombi' => Icons.shopping_bag_outlined,
-        'hali_ya_hewa' => Icons.wb_cloudy_rounded,
-        'jamii' => Icons.forum_outlined,
-        _ => Icons.notifications_none_rounded,
-      };
+    'bei' => Icons.show_chart_rounded,
+    'ombi' => Icons.shopping_bag_outlined,
+    'hali_ya_hewa' => Icons.wb_cloudy_rounded,
+    'jamii' => Icons.forum_outlined,
+    _ => Icons.notifications_none_rounded,
+  };
 
   static Color _color(String type) => switch (type) {
-        'bei' => AppColors.success,
-        'ombi' => AppColors.accent,
-        'hali_ya_hewa' => AppColors.info,
-        'jamii' => AppColors.primary,
-        _ => AppColors.muted,
-      };
+    'bei' => AppColors.success,
+    'ombi' => AppColors.accent,
+    'hali_ya_hewa' => AppColors.info,
+    'jamii' => AppColors.primary,
+    _ => AppColors.muted,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -67,8 +67,7 @@ class NotificationsScreen extends StatelessWidget {
                 AppSpacing.xxxl,
               ),
               itemCount: notifications.length,
-              separatorBuilder: (_, _) =>
-                  const SizedBox(height: AppSpacing.sm),
+              separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
               itemBuilder: (context, index) {
                 final item = notifications[index];
                 return Dismissible(

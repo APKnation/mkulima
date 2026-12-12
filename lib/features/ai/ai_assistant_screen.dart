@@ -187,7 +187,9 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
 
             if (_isReplying)
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.page,
+                ),
                 child: Row(
                   children: [
                     Container(
@@ -210,7 +212,9 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
                           const SizedBox(width: AppSpacing.sm),
                           Text(
                             'Mkulima AI anachambua...',
-                            style: AppText.small.copyWith(color: AppColors.muted),
+                            style: AppText.small.copyWith(
+                              color: AppColors.muted,
+                            ),
                           ),
                         ],
                       ),
@@ -243,7 +247,8 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
                     Text('Picha ya mmea imeambatanishwa', style: AppText.small),
                     IconButton(
                       icon: const Icon(Icons.close_rounded, size: 18),
-                      onPressed: () => setState(() => _pendingAttachment = null),
+                      onPressed: () =>
+                          setState(() => _pendingAttachment = null),
                     ),
                   ],
                 ),
@@ -316,12 +321,14 @@ class _ChatMessageBubble extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: Column(
-        crossAxisAlignment:
-            isUser ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+        crossAxisAlignment: isUser
+            ? CrossAxisAlignment.end
+            : CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment:
-                isUser ? MainAxisAlignment.end : MainAxisAlignment.start,
+            mainAxisAlignment: isUser
+                ? MainAxisAlignment.end
+                : MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (!isUser) ...[

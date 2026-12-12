@@ -36,8 +36,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     final product = widget.product;
     final category = state.repo.category(product.categoryId);
     final similar = state.products
-        .where((p) =>
-            p.categoryId == product.categoryId && p.id != product.id)
+        .where((p) => p.categoryId == product.categoryId && p.id != product.id)
         .take(4)
         .toList();
     final favorite = state.isFavorite(product.id);
@@ -132,7 +131,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                       '${product.name} — ${product.priceLabel} · ${product.locationLine} (Mkulima App)',
                                 ),
                               );
-                              showAppSnack(context, 'Taarifa ya bidhaa imenakiliwa');
+                              showAppSnack(
+                                context,
+                                'Taarifa ya bidhaa imenakiliwa',
+                              );
                             },
                           ),
                         ],
@@ -194,8 +196,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       const SizedBox(width: 3),
                       Text('${product.views} wameona', style: AppText.small),
                       const Spacer(),
-                      Text('Imechapishwa ${product.listedAt}',
-                          style: AppText.small),
+                      Text(
+                        'Imechapishwa ${product.listedAt}',
+                        style: AppText.small,
+                      ),
                     ],
                   ),
                   const SizedBox(height: AppSpacing.lg),
@@ -232,7 +236,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           label: 'Bei inajadiliwa',
                           icon: Icons.handshake_outlined,
                         ),
-                      if (product.negotiable) const SizedBox(width: AppSpacing.sm),
+                      if (product.negotiable)
+                        const SizedBox(width: AppSpacing.sm),
                       MkPill(
                         label: product.available ? 'Ipo sokoni' : 'Imeisha',
                         icon: product.available
@@ -308,10 +313,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               ),
                               const SizedBox(height: 2),
                               Text(product.sellerType, style: AppText.small),
-                              Text(
-                                product.locationLine,
-                                style: AppText.small,
-                              ),
+                              Text(product.locationLine, style: AppText.small),
                             ],
                           ),
                         ),
@@ -335,7 +337,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       onTap: null,
                       child: Row(
                         children: [
-                          Icon(category.icon, size: 20, color: AppColors.primaryDark),
+                          Icon(
+                            category.icon,
+                            size: 20,
+                            color: AppColors.primaryDark,
+                          ),
                           const SizedBox(width: AppSpacing.sm),
                           Expanded(
                             child: Text(
@@ -510,12 +516,7 @@ class _ContactSheetState extends State<_ContactSheet> {
                     color: AppColors.primaryDark,
                   ),
                   const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: Text(
-                      product.sellerPhone,
-                      style: AppText.h3,
-                    ),
-                  ),
+                  Expanded(child: Text(product.sellerPhone, style: AppText.h3)),
                   IconButton(
                     tooltip: 'Nakili namba',
                     onPressed: () {

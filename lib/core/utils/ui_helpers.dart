@@ -4,9 +4,8 @@ import '../theme/app_theme.dart';
 
 /// Pushes a full-screen route with the app's standard transition.
 Future<T?> pushScreen<T>(BuildContext context, Widget screen) {
-  return Navigator.of(context).push<T>(
-    MaterialPageRoute<T>(builder: (_) => screen),
-  );
+  return Navigator.of(context)
+      .push<T>(MaterialPageRoute<T>(builder: (_) => screen));
 }
 
 /// Lightweight feedback helpers, kept consistent across every screen.
@@ -80,8 +79,9 @@ Future<bool> showConfirmDialog(
         TextButton(
           onPressed: () => Navigator.pop(context, true),
           style: TextButton.styleFrom(
-            foregroundColor:
-                destructive ? AppColors.danger : AppColors.primaryDark,
+            foregroundColor: destructive
+                ? AppColors.danger
+                : AppColors.primaryDark,
           ),
           child: Text(confirmLabel),
         ),

@@ -45,9 +45,7 @@ class _FarmCalendarScreenState extends State<FarmCalendarScreen> {
     final daysSincePlanting = now.difference(_plantingDate).inDays;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Ratiba na Kalenda ya Shamba'),
-      ),
+      appBar: AppBar(title: const Text('Ratiba na Kalenda ya Shamba')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.page,
@@ -114,7 +112,8 @@ class _FarmCalendarScreenState extends State<FarmCalendarScreen> {
           for (var i = 0; i < _tasks.length; i++) ...[
             _CalendarTimelineItem(
               task: _tasks[i],
-              isCurrentPhase: _tasks[i].dayOffset >= daysSincePlanting - 7 &&
+              isCurrentPhase:
+                  _tasks[i].dayOffset >= daysSincePlanting - 7 &&
                   _tasks[i].dayOffset <= daysSincePlanting + 7,
               onToggle: () => _toggleTask(i),
             ),
@@ -165,8 +164,12 @@ class _CalendarTimelineItem extends StatelessWidget {
                       label: task.dayOffset <= 0
                           ? 'Kabla ya Kupanda'
                           : 'Siku ya ${task.dayOffset}',
-                      foreground: isCurrentPhase ? AppColors.primaryDark : AppColors.inkSoft,
-                      background: isCurrentPhase ? Colors.white : AppColors.surfaceAlt,
+                      foreground: isCurrentPhase
+                          ? AppColors.primaryDark
+                          : AppColors.inkSoft,
+                      background: isCurrentPhase
+                          ? Colors.white
+                          : AppColors.surfaceAlt,
                     ),
                     const SizedBox(width: AppSpacing.xs),
                     MkPill(
@@ -180,7 +183,9 @@ class _CalendarTimelineItem extends StatelessWidget {
                 Text(
                   task.title,
                   style: AppText.bodyStrong.copyWith(
-                    decoration: task.completed ? TextDecoration.lineThrough : null,
+                    decoration: task.completed
+                        ? TextDecoration.lineThrough
+                        : null,
                     color: task.completed ? AppColors.muted : AppColors.ink,
                   ),
                 ),

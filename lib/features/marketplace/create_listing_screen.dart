@@ -78,8 +78,10 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
   void _submit() {
     final state = AppScope.read(context);
     final category = state.repo.category(_categoryId);
-    final subcategory =
-        state.repo.subcategory(_categoryId ?? '', _subcategoryId);
+    final subcategory = state.repo.subcategory(
+      _categoryId ?? '',
+      _subcategoryId,
+    );
     final price = double.tryParse(_price.text.replaceAll(',', '').trim());
 
     if (_name.text.trim().length < 3) {
@@ -113,7 +115,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
         subcategoryName: subcategory.name,
         description: _description.text.trim().isEmpty
             ? '${_name.text.trim()} kutoka ${_location.text.trim().isEmpty ? state.user.ward : _location.text.trim()}, $_region. '
-                'Wasiliana na mfuzaji kwa maelezo zaidi.'
+                  'Wasiliana na mfuzaji kwa maelezo zaidi.'
             : _description.text.trim(),
         price: price,
         unit: _unit,

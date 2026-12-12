@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/ui_helpers.dart';
+import '../../core/localization/app_localizations.dart';
 import '../ai/ai_assistant_screen.dart';
 import '../categories/categories_screen.dart';
 import '../community/community_screen.dart';
@@ -34,9 +35,10 @@ class _MainShellState extends State<MainShell>
       duration: const Duration(milliseconds: 1600),
     )..repeat(reverse: true);
 
-    _pulseAnim = Tween<double>(begin: 1.0, end: 1.10).animate(
-      CurvedAnimation(parent: _fabController, curve: Curves.easeInOut),
-    );
+    _pulseAnim = Tween<double>(
+      begin: 1.0,
+      end: 1.10,
+    ).animate(CurvedAnimation(parent: _fabController, curve: Curves.easeInOut));
   }
 
   @override
@@ -107,31 +109,31 @@ class _MainShellState extends State<MainShell>
               selectedIndex: _index,
               onDestinationSelected: _select,
               labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-              destinations: const [
+              destinations: [
                 NavigationDestination(
-                  icon: Icon(Icons.home_outlined),
-                  selectedIcon: Icon(Icons.home_rounded),
-                  label: 'Nyumbani',
+                  icon: const Icon(Icons.home_outlined),
+                  selectedIcon: const Icon(Icons.home_rounded),
+                  label: context.tr('home'),
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.grid_view_outlined),
-                  selectedIcon: Icon(Icons.grid_view_rounded),
-                  label: 'Kategoria',
+                  icon: const Icon(Icons.grid_view_outlined),
+                  selectedIcon: const Icon(Icons.grid_view_rounded),
+                  label: context.tr('categories'),
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.storefront_outlined),
-                  selectedIcon: Icon(Icons.storefront_rounded),
-                  label: 'Soko',
+                  icon: const Icon(Icons.storefront_outlined),
+                  selectedIcon: const Icon(Icons.storefront_rounded),
+                  label: context.tr('marketplace'),
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.forum_outlined),
-                  selectedIcon: Icon(Icons.forum_rounded),
-                  label: 'Jamii',
+                  icon: const Icon(Icons.forum_outlined),
+                  selectedIcon: const Icon(Icons.forum_rounded),
+                  label: context.tr('community'),
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.person_outline_rounded),
-                  selectedIcon: Icon(Icons.person_rounded),
-                  label: 'Wasifu',
+                  icon: const Icon(Icons.person_outline_rounded),
+                  selectedIcon: const Icon(Icons.person_rounded),
+                  label: context.tr('profile'),
                 ),
               ],
             ),
@@ -154,10 +156,7 @@ class _AiFab extends StatelessWidget {
     return AnimatedBuilder(
       animation: pulseAnim,
       builder: (context, child) {
-        return Transform.scale(
-          scale: pulseAnim.value,
-          child: child,
-        );
+        return Transform.scale(scale: pulseAnim.value, child: child);
       },
       child: Container(
         decoration: BoxDecoration(
@@ -216,10 +215,7 @@ class _AiLogoIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(
-      size: const Size(22, 22),
-      painter: _SparkPainter(),
-    );
+    return CustomPaint(size: const Size(22, 22), painter: _SparkPainter());
   }
 }
 

@@ -96,140 +96,142 @@ class ProductPhotoPicker extends StatelessWidget {
       context,
       child: Builder(
         builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.page,
-            0,
-            AppSpacing.page,
-            AppSpacing.xl,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SheetHandle(),
-              const SheetHeader(
-                title: 'Pakia picha ya bidhaa',
-                subtitle: 'Chagua picha ya zao au piga picha mpya',
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Row(
-                children: [
-                  Expanded(
-                    child: _SourceTile(
-                      icon: Icons.camera_alt_rounded,
-                      label: 'Kamera',
-                      color: AppColors.primary,
-                      onTap: () => Navigator.of(ctx).pop(
-                        selectedAsset ?? 'assets/images/mkulima1.jpg',
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: _SourceTile(
-                      icon: Icons.photo_library_rounded,
-                      label: 'Galari',
-                      color: AppColors.accent,
-                      onTap: () => Navigator.of(ctx).pop(
-                        selectedAsset ?? 'assets/images/cereals.jpg',
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              Text(
-                'Au chagua picha ya mfano:',
-                style: AppText.label.copyWith(color: AppColors.inkSoft),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              SizedBox(
-                height: 220,
-                child: GridView.builder(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
-                    crossAxisSpacing: AppSpacing.sm,
-                    mainAxisSpacing: AppSpacing.sm,
-                    childAspectRatio: 0.95,
-                  ),
-                  itemCount: _demoPhotoOptions.length,
-                  itemBuilder: (_, i) {
-                    final opt = _demoPhotoOptions[i];
-                    final active = opt.asset == selectedAsset;
-                    return GestureDetector(
-                      onTap: () => Navigator.of(ctx).pop(opt.asset),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(AppRadius.md),
-                          border: Border.all(
-                            color: active ? AppColors.primary : AppColors.line,
-                            width: active ? 2.5 : 1,
-                          ),
-                        ),
-                        child: ClipRRect(
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.md - 1),
-                          child: Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              Image.asset(opt.asset, fit: BoxFit.cover),
-                              Positioned.fill(
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      begin: Alignment.topCenter,
-                                      end: Alignment.bottomCenter,
-                                      colors: [
-                                        Colors.transparent,
-                                        Colors.black.withValues(alpha: 0.72),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              if (active)
-                                const Positioned(
-                                  top: 6,
-                                  right: 6,
-                                  child: CircleAvatar(
-                                    radius: 11,
-                                    backgroundColor: AppColors.primary,
-                                    child: Icon(
-                                      Icons.check_rounded,
-                                      size: 14,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ),
-                              Positioned(
-                                left: 6,
-                                right: 6,
-                                bottom: 6,
-                                child: Text(
-                                  opt.label,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w700,
-                                    height: 1.15,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    );
-                  },
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.page,
+              0,
+              AppSpacing.page,
+              AppSpacing.xl,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SheetHandle(),
+                const SheetHeader(
+                  title: 'Pakia picha ya bidhaa',
+                  subtitle: 'Chagua picha ya zao au piga picha mpya',
                 ),
-              ),
-            ],
+                const SizedBox(height: AppSpacing.md),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _SourceTile(
+                        icon: Icons.camera_alt_rounded,
+                        label: 'Kamera',
+                        color: AppColors.primary,
+                        onTap: () => Navigator.of(ctx)
+                            .pop(selectedAsset ?? 'assets/images/mkulima1.jpg'),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: _SourceTile(
+                        icon: Icons.photo_library_rounded,
+                        label: 'Galari',
+                        color: AppColors.accent,
+                        onTap: () => Navigator.of(ctx)
+                            .pop(selectedAsset ?? 'assets/images/cereals.jpg'),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.lg),
+                Text(
+                  'Au chagua picha ya mfano:',
+                  style: AppText.label.copyWith(color: AppColors.inkSoft),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                SizedBox(
+                  height: 220,
+                  child: GridView.builder(
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 3,
+                          crossAxisSpacing: AppSpacing.sm,
+                          mainAxisSpacing: AppSpacing.sm,
+                          childAspectRatio: 0.95,
+                        ),
+                    itemCount: _demoPhotoOptions.length,
+                    itemBuilder: (_, i) {
+                      final opt = _demoPhotoOptions[i];
+                      final active = opt.asset == selectedAsset;
+                      return GestureDetector(
+                        onTap: () => Navigator.of(ctx).pop(opt.asset),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                            border: Border.all(
+                              color: active
+                                  ? AppColors.primary
+                                  : AppColors.line,
+                              width: active ? 2.5 : 1,
+                            ),
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(
+                              AppRadius.md - 1,
+                            ),
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                Image.asset(opt.asset, fit: BoxFit.cover),
+                                Positioned.fill(
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        colors: [
+                                          Colors.transparent,
+                                          Colors.black.withValues(alpha: 0.72),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                if (active)
+                                  const Positioned(
+                                    top: 6,
+                                    right: 6,
+                                    child: CircleAvatar(
+                                      radius: 11,
+                                      backgroundColor: AppColors.primary,
+                                      child: Icon(
+                                        Icons.check_rounded,
+                                        size: 14,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                Positioned(
+                                  left: 6,
+                                  right: 6,
+                                  bottom: 6,
+                                  child: Text(
+                                    opt.label,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.w700,
+                                      height: 1.15,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-      ),
       ),
     );
 

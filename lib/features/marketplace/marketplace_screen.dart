@@ -83,13 +83,16 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
             ),
             SliverToBoxAdapter(
               child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.page,
+                ),
                 child: MkSearchLauncher(
                   onTap: () => pushScreen(context, const SearchScreen()),
                   hint: 'Tafuta mahindi, kuku, mbolea...',
-                  onFilter: () =>
-                      pushScreen(context, const SearchScreen(openFilters: true)),
+                  onFilter: () => pushScreen(
+                    context,
+                    const SearchScreen(openFilters: true),
+                  ),
                 ),
               ),
             ),
@@ -137,10 +140,7 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
                 ),
                 child: Row(
                   children: [
-                    Text(
-                      '${products.length} bidhaa',
-                      style: AppText.small,
-                    ),
+                    Text('${products.length} bidhaa', style: AppText.small),
                     const Spacer(),
                     PopupMenuButton<ProductSort>(
                       initialValue: _sort,
@@ -187,28 +187,24 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
                   110,
                 ),
                 sliver: SliverGrid(
-                  gridDelegate:
-                      const SliverGridDelegateWithMaxCrossAxisExtent(
+                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                     maxCrossAxisExtent: 210,
                     mainAxisSpacing: AppSpacing.md,
                     crossAxisSpacing: AppSpacing.md,
                     childAspectRatio: 0.74,
                   ),
-                  delegate: SliverChildBuilderDelegate(
-                    (context, index) {
-                      final product = products[index];
-                      return ProductGridCard(
-                        product: product,
-                        favorite: state.isFavorite(product.id),
-                        onFavorite: () => state.toggleFavorite(product.id),
-                        onTap: () => pushScreen(
-                          context,
-                          ProductDetailScreen(product: product),
-                        ),
-                      );
-                    },
-                    childCount: products.length,
-                  ),
+                  delegate: SliverChildBuilderDelegate((context, index) {
+                    final product = products[index];
+                    return ProductGridCard(
+                      product: product,
+                      favorite: state.isFavorite(product.id),
+                      onFavorite: () => state.toggleFavorite(product.id),
+                      onTap: () => pushScreen(
+                        context,
+                        ProductDetailScreen(product: product),
+                      ),
+                    );
+                  }, childCount: products.length),
                 ),
               ),
           ],

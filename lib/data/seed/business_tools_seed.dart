@@ -3,8 +3,7 @@ import '../models/business_tools.dart';
 final initialAiChatSeed = [
   AiChatMessage(
     id: 'ai-intro',
-    text:
-        'Habari ndugu Mkulima! Mimi ni Msaidizi wako wa Kilimo wa Akili Bandia (Mkulima AI).\n\nUnaweza kuniuliza chochote kuhusu:\n• Dalili na tiba ya magonjwa ya mazao yako\n• Ratiba bora ya kuweka mbolea na kupalilia\n• Bei za soko na utabiri wa msimu\n• Ushauri wa jinsi ya kuongeza mavuno na faida\n\nUnaweza pia kupakia picha ya mmea wako ili niuchambue.',
+    text: 'Habari ndugu Mkulima! Mimi ni Msaidizi wako wa Kilimo wa Akili Bandia (Mkulima AI).\n\nUnaweza kuniuliza chochote kuhusu:\n• Dalili na tiba ya magonjwa ya mazao yako\n• Ratiba bora ya kuweka mbolea na kupalilia\n• Bei za soko na utabiri wa msimu\n• Ushauri wa jinsi ya kuongeza mavuno na faida\n\nUnaweza pia kupakia picha ya mmea wako ili niuchambue.',
     isUser: false,
     timestamp: 'Sasa hivi',
     suggestedActions: [
@@ -149,7 +148,11 @@ final initialWarehousesSeed = [
     phone: '0756 332 199',
     capacityBags: 12000,
     pricePerBagPerMonth: 2500,
-    features: ['Ubaridi wa kudhibitiwa 4°C - 10°C', 'Uzalishaji wa solar', 'Mifumo ya kupanga nyanya'],
+    features: [
+      'Ubaridi wa kudhibitiwa 4°C - 10°C',
+      'Uzalishaji wa solar',
+      'Mifumo ya kupanga nyanya',
+    ],
     verified: true,
   ),
   AgriWarehouse(

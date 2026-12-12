@@ -43,7 +43,7 @@ class MkPill extends StatelessWidget {
             label,
             style: (textStyle ?? AppText.label).copyWith(
               color: foreground,
-              fontSize: (textStyle?.fontSize ?? AppText.label.fontSize)! ,
+              fontSize: (textStyle?.fontSize ?? AppText.label.fontSize)!,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -99,7 +99,11 @@ class ChangeBadge extends StatelessWidget {
 
 /// Trust marker for verified farmers, co-operatives and experts.
 class VerifiedChip extends StatelessWidget {
-  const VerifiedChip({super.key, this.label = 'Amethibitishwa', this.compact = false});
+  const VerifiedChip({
+    super.key,
+    this.label = 'Amethibitishwa',
+    this.compact = false,
+  });
 
   final String label;
   final bool compact;

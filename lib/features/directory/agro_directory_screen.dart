@@ -24,15 +24,15 @@ class _AgroDirectoryScreenState extends State<AgroDirectoryScreen> {
   Widget build(BuildContext context) {
     final filtered = agroDealersSeed.where((d) {
       if (_selectedRegion != null && d.region != _selectedRegion) return false;
-      if (_selectedTab == 'Maduka' && d.type != 'Muuzaji Pembejeo') return false;
-      if (_selectedTab == 'Maafisa Ugani' && d.type != 'Afisa Ugani') return false;
+      if (_selectedTab == 'Maduka' && d.type != 'Muuzaji Pembejeo')
+        return false;
+      if (_selectedTab == 'Maafisa Ugani' && d.type != 'Afisa Ugani')
+        return false;
       return true;
     }).toList();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Maduka na Maafisa Ugani'),
-      ),
+      appBar: AppBar(title: const Text('Maduka na Maafisa Ugani')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.page,
@@ -130,7 +130,9 @@ class _DealerCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppRadius.sm),
                 ),
                 child: Icon(
-                  isOfficer ? Icons.support_agent_rounded : Icons.storefront_rounded,
+                  isOfficer
+                      ? Icons.support_agent_rounded
+                      : Icons.storefront_rounded,
                   color: isOfficer ? AppColors.info : AppColors.primaryDark,
                 ),
               ),
@@ -141,9 +143,7 @@ class _DealerCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Expanded(
-                          child: Text(dealer.name, style: AppText.h3),
-                        ),
+                        Expanded(child: Text(dealer.name, style: AppText.h3)),
                         if (dealer.verified)
                           const Icon(
                             Icons.verified_rounded,
@@ -166,11 +166,13 @@ class _DealerCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.location_on_outlined, size: 16, color: AppColors.muted),
-              const SizedBox(width: 4),
-              Expanded(
-                child: Text(dealer.location, style: AppText.small),
+              const Icon(
+                Icons.location_on_outlined,
+                size: 16,
+                color: AppColors.muted,
               ),
+              const SizedBox(width: 4),
+              Expanded(child: Text(dealer.location, style: AppText.small)),
             ],
           ),
           const SizedBox(height: AppSpacing.sm),

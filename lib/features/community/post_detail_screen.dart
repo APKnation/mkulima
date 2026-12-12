@@ -49,7 +49,9 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
     final state = AppScope.of(context);
     final posts = state.posts.where((p) => p.id == widget.postId).toList();
     if (posts.isEmpty) {
-      return const Scaffold(body: Center(child: Text('Mazungumzo hayapatikani')));
+      return const Scaffold(
+        body: Center(child: Text('Mazungumzo hayapatikani')),
+      );
     }
     final post = posts.first;
 
@@ -109,10 +111,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
           const SizedBox(height: AppSpacing.lg),
           Row(
             children: [
-              Text(
-                'Majibu (${post.comments.length})',
-                style: AppText.h2,
-              ),
+              Text('Majibu (${post.comments.length})', style: AppText.h2),
               const Spacer(),
               if (post.isExpert)
                 const MkPill(

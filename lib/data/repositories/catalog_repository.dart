@@ -42,9 +42,11 @@ class CatalogRepository {
 
   List<Product> byCategory(String categoryId, {String? subcategoryId}) {
     return products
-        .where((p) =>
-            p.categoryId == categoryId &&
-            (subcategoryId == null || p.subcategoryId == subcategoryId))
+        .where(
+          (p) =>
+              p.categoryId == categoryId &&
+              (subcategoryId == null || p.subcategoryId == subcategoryId),
+        )
         .toList();
   }
 
@@ -52,11 +54,13 @@ class CatalogRepository {
     final q = query.trim().toLowerCase();
     if (q.isEmpty) return products;
     return products
-        .where((p) =>
-            p.name.toLowerCase().contains(q) ||
-            p.subcategoryName.toLowerCase().contains(q) ||
-            p.sellerName.toLowerCase().contains(q) ||
-            p.region.toLowerCase().contains(q))
+        .where(
+          (p) =>
+              p.name.toLowerCase().contains(q) ||
+              p.subcategoryName.toLowerCase().contains(q) ||
+              p.sellerName.toLowerCase().contains(q) ||
+              p.region.toLowerCase().contains(q),
+        )
         .toList();
   }
 }
