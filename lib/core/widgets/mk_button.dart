@@ -31,35 +31,35 @@ class MkButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final (bg, fg, border) = switch (variant) {
       MkButtonVariant.primary => (
-          AppColors.primary,
-          Colors.white,
-          Colors.transparent,
-        ),
+        AppColors.primary,
+        Colors.white,
+        Colors.transparent,
+      ),
       MkButtonVariant.outline => (
-          Colors.transparent,
-          AppColors.primaryDark,
-          AppColors.line,
-        ),
+        Colors.transparent,
+        AppColors.primaryDark,
+        AppColors.line,
+      ),
       MkButtonVariant.soft => (
-          AppColors.primarySoft,
-          AppColors.primaryDark,
-          Colors.transparent,
-        ),
+        AppColors.primarySoft,
+        AppColors.primaryDark,
+        Colors.transparent,
+      ),
       MkButtonVariant.gold => (
-          AppColors.accent,
-          const Color(0xFF3B2A02),
-          Colors.transparent,
-        ),
+        AppColors.accent,
+        const Color(0xFF3B2A02),
+        Colors.transparent,
+      ),
       MkButtonVariant.danger => (
-          AppColors.dangerSoft,
-          AppColors.danger,
-          Colors.transparent,
-        ),
+        AppColors.dangerSoft,
+        AppColors.danger,
+        Colors.transparent,
+      ),
       MkButtonVariant.ghost => (
-          Colors.transparent,
-          AppColors.inkSoft,
-          Colors.transparent,
-        ),
+        Colors.transparent,
+        AppColors.inkSoft,
+        Colors.transparent,
+      ),
     };
 
     final enabled = onPressed != null && !loading;
@@ -90,7 +90,11 @@ class MkButton extends StatelessWidget {
         ),
         if (trailingIcon != null) ...[
           const SizedBox(width: AppSpacing.sm),
-          Icon(trailingIcon, size: 19, color: enabled ? fg : fg.withValues(alpha: 0.5)),
+          Icon(
+            trailingIcon,
+            size: 19,
+            color: enabled ? fg : fg.withValues(alpha: 0.5),
+          ),
         ],
       ],
     );
@@ -162,7 +166,10 @@ class MkIconButton extends StatelessWidget {
                   right: size * 0.18,
                   child: Container(
                     padding: const EdgeInsets.all(3),
-                    constraints: const BoxConstraints(minWidth: 15, minHeight: 15),
+                    constraints: const BoxConstraints(
+                      minWidth: 15,
+                      minHeight: 15,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.accent,
                       shape: BoxShape.circle,

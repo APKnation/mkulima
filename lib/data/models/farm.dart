@@ -15,8 +15,13 @@ class FarmTask {
   final String type;
   final bool done;
 
-  FarmTask copyWith({bool? done}) =>
-      FarmTask(id: id, title: title, due: due, type: type, done: done ?? this.done);
+  FarmTask copyWith({bool? done}) => FarmTask(
+    id: id,
+    title: title,
+    due: due,
+    type: type,
+    done: done ?? this.done,
+  );
 }
 
 class FarmActivity {
@@ -51,6 +56,40 @@ class FarmExpense {
   final String date;
 }
 
+class FarmHarvest {
+  const FarmHarvest({
+    required this.id,
+    required this.crop,
+    required this.quantity,
+    required this.unit,
+    required this.date,
+  });
+
+  final String id;
+  final String crop;
+  final double quantity;
+  final String unit;
+  final String date;
+}
+
+class FarmSale {
+  const FarmSale({
+    required this.id,
+    required this.title,
+    required this.quantity,
+    required this.unit,
+    required this.amount,
+    required this.date,
+  });
+
+  final String id;
+  final String title;
+  final double quantity;
+  final String unit;
+  final double amount;
+  final String date;
+}
+
 /// The farmer's registered farm. A single farm keeps the MVP honest and simple;
 /// the model is ready for multiple plots later.
 class Farm {
@@ -66,6 +105,8 @@ class Farm {
     required this.tasks,
     required this.activities,
     required this.expenses,
+    this.harvests = const [],
+    this.sales = const [],
     this.registered = true,
   });
 
@@ -80,12 +121,16 @@ class Farm {
   final List<FarmTask> tasks;
   final List<FarmActivity> activities;
   final List<FarmExpense> expenses;
+  final List<FarmHarvest> harvests;
+  final List<FarmSale> sales;
   final bool registered;
 
   double get totalExpenses =>
       expenses.fold(0, (sum, expense) => sum + expense.amount);
 
   double get estimatedProfit => monthlySales - totalExpenses;
+  double get harvestSales => sales.fold(0, (sum, sale) => sum + sale.amount);
+  double get actualProfit => harvestSales - totalExpenses;
 
   Farm copyWith({
     String? name,
@@ -99,6 +144,8 @@ class Farm {
     List<FarmTask>? tasks,
     List<FarmActivity>? activities,
     List<FarmExpense>? expenses,
+    List<FarmHarvest>? harvests,
+    List<FarmSale>? sales,
     bool? registered,
   }) {
     return Farm(
@@ -113,6 +160,8 @@ class Farm {
       tasks: tasks ?? this.tasks,
       activities: activities ?? this.activities,
       expenses: expenses ?? this.expenses,
+      harvests: harvests ?? this.harvests,
+      sales: sales ?? this.sales,
       registered: registered ?? this.registered,
     );
   }

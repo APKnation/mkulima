@@ -97,16 +97,22 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.page,
+                ),
                 child: MkSearchLauncher(
                   onTap: () => pushScreen(context, const SearchScreen()),
-                  onFilter: () =>
-                      pushScreen(context, const SearchScreen(openFilters: true)),
+                  onFilter: () => pushScreen(
+                    context,
+                    const SearchScreen(openFilters: true),
+                  ),
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.page,
+                ),
                 child: GestureDetector(
                   onTap: () => pushScreen(context, const WeatherScreen()),
                   child: GlassPanel(
@@ -174,7 +180,9 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.lg),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.page,
+                ),
                 child: Row(
                   children: [
                     Expanded(
@@ -213,14 +221,15 @@ class HomeScreen extends StatelessWidget {
                   itemCount: categories.length,
                   separatorBuilder: (_, _) =>
                       const SizedBox(width: AppSpacing.lg),
-                  itemBuilder: (context, index) => _CategoryBubble(
-                    category: categories[index],
-                  ),
+                  itemBuilder: (context, index) =>
+                      _CategoryBubble(category: categories[index]),
                 ),
               ),
               const SizedBox(height: AppSpacing.xxl),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.page,
+                ),
                 child: Row(
                   children: [
                     Expanded(
@@ -229,7 +238,8 @@ class HomeScreen extends StatelessWidget {
                         label: 'Mkulima AI',
                         color: AppColors.primarySoft,
                         foreground: AppColors.primaryDark,
-                        onTap: () => pushScreen(context, const AiAssistantScreen()),
+                        onTap: () =>
+                            pushScreen(context, const AiAssistantScreen()),
                       ),
                     ),
                     Expanded(
@@ -238,7 +248,8 @@ class HomeScreen extends StatelessWidget {
                         label: 'Risiti & Mauzo',
                         color: AppColors.accentSoft,
                         foreground: const Color(0xFF8A6205),
-                        onTap: () => pushScreen(context, const AgriReceiptsScreen()),
+                        onTap: () =>
+                            pushScreen(context, const AgriReceiptsScreen()),
                       ),
                     ),
                     Expanded(
@@ -247,7 +258,8 @@ class HomeScreen extends StatelessWidget {
                         label: 'Arifa za Bei',
                         color: AppColors.dangerSoft,
                         foreground: AppColors.danger,
-                        onTap: () => pushScreen(context, const PriceAlertsScreen()),
+                        onTap: () =>
+                            pushScreen(context, const PriceAlertsScreen()),
                       ),
                     ),
                     Expanded(
@@ -256,7 +268,8 @@ class HomeScreen extends StatelessWidget {
                         label: 'Usafiri/Maghala',
                         color: AppColors.turquoiseSoft,
                         foreground: const Color(0xFF00806A),
-                        onTap: () => pushScreen(context, const AgriLogisticsScreen()),
+                        onTap: () =>
+                            pushScreen(context, const AgriLogisticsScreen()),
                       ),
                     ),
                   ],
@@ -264,7 +277,9 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.sm),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.page,
+                ),
                 child: Row(
                   children: [
                     Expanded(
@@ -273,7 +288,8 @@ class HomeScreen extends StatelessWidget {
                         label: 'Kikokotoo',
                         color: AppColors.accentSoft,
                         foreground: const Color(0xFF8A6205),
-                        onTap: () => pushScreen(context, const CropCalculatorScreen()),
+                        onTap: () =>
+                            pushScreen(context, const CropCalculatorScreen()),
                       ),
                     ),
                     Expanded(
@@ -282,7 +298,8 @@ class HomeScreen extends StatelessWidget {
                         label: 'Magonjwa',
                         color: AppColors.dangerSoft,
                         foreground: AppColors.danger,
-                        onTap: () => pushScreen(context, const PestDiagnosisScreen()),
+                        onTap: () =>
+                            pushScreen(context, const PestDiagnosisScreen()),
                       ),
                     ),
                     Expanded(
@@ -291,7 +308,8 @@ class HomeScreen extends StatelessWidget {
                         label: 'Kalenda',
                         color: AppColors.turquoiseSoft,
                         foreground: const Color(0xFF00806A),
-                        onTap: () => pushScreen(context, const FarmCalendarScreen()),
+                        onTap: () =>
+                            pushScreen(context, const FarmCalendarScreen()),
                       ),
                     ),
                     Expanded(
@@ -300,7 +318,8 @@ class HomeScreen extends StatelessWidget {
                         label: 'Wataalamu',
                         color: AppColors.infoSoft,
                         foreground: AppColors.info,
-                        onTap: () => pushScreen(context, const AgroDirectoryScreen()),
+                        onTap: () =>
+                            pushScreen(context, const AgroDirectoryScreen()),
                       ),
                     ),
                   ],
@@ -308,7 +327,9 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.md),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.page,
+                ),
                 child: Row(
                   children: [
                     Expanded(
@@ -390,7 +411,9 @@ class HomeScreen extends StatelessWidget {
                 onAction: () => pushScreen(context, const PricesScreen()),
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.page,
+                ),
                 child: MkCard(
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.lg,
@@ -417,7 +440,9 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.xxl),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.page,
+                ),
                 child: MkCard(
                   color: AppColors.accentSoft,
                   borderColor: const Color(0xFFF2E2B4),
@@ -453,7 +478,9 @@ class HomeScreen extends StatelessWidget {
                             const SizedBox(height: 4),
                             Text(
                               state.repo.guides.first.tips.first,
-                              style: AppText.body.copyWith(color: AppColors.ink),
+                              style: AppText.body.copyWith(
+                                color: AppColors.ink,
+                              ),
                             ),
                             const SizedBox(height: AppSpacing.sm),
                             Text(
@@ -506,7 +533,9 @@ class HomeScreen extends StatelessWidget {
                 onAction: () => pushScreen(context, const SearchScreen()),
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.page,
+                ),
                 child: Column(
                   children: [
                     for (final product in recommended) ...[
@@ -630,10 +659,8 @@ class _CategoryBubble extends StatelessWidget {
       width: 76,
       child: InkWell(
         borderRadius: BorderRadius.circular(AppRadius.md),
-        onTap: () => pushScreen(
-          context,
-          CategoryDetailScreen(categoryId: category.id),
-        ),
+        onTap: () =>
+            pushScreen(context, CategoryDetailScreen(categoryId: category.id)),
         child: Column(
           children: [
             ClipRRect(

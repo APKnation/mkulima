@@ -16,10 +16,7 @@ class SplashScreen extends StatelessWidget {
               Positioned(
                 top: -90,
                 right: -70,
-                child: _Glow(
-                  size: 240,
-                  opacity: 0.10,
-                ),
+                child: _Glow(size: 240, opacity: 0.10),
               ),
               Positioned(
                 bottom: 80,

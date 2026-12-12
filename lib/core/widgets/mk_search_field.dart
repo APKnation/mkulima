@@ -78,16 +78,16 @@ class MkSearchField extends StatelessWidget {
                   ),
                 )
               : controller != null
-                  ? ValueListenableBuilder<TextEditingValue>(
-                      valueListenable: controller!,
-                      builder: (context, value, _) => value.text.isEmpty
-                          ? const SizedBox.shrink()
-                          : IconButton(
-                              onPressed: onClear,
-                              icon: const Icon(Icons.close_rounded, size: 18),
-                            ),
-                    )
-                  : null,
+              ? ValueListenableBuilder<TextEditingValue>(
+                  valueListenable: controller!,
+                  builder: (context, value, _) => value.text.isEmpty
+                      ? const SizedBox.shrink()
+                      : IconButton(
+                          onPressed: onClear,
+                          icon: const Icon(Icons.close_rounded, size: 18),
+                        ),
+                )
+              : null,
           suffixIconConstraints: const BoxConstraints(minWidth: 44),
         ),
       ),
@@ -126,7 +126,11 @@ class MkSearchLauncher extends StatelessWidget {
           ),
           child: Row(
             children: [
-              const Icon(Icons.search_rounded, color: AppColors.muted, size: 22),
+              const Icon(
+                Icons.search_rounded,
+                color: AppColors.muted,
+                size: 22,
+              ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Text(

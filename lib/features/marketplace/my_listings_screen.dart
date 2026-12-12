@@ -59,8 +59,7 @@ class MyListingsScreen extends StatelessWidget {
             ),
       floatingActionButton: listings.isNotEmpty
           ? FloatingActionButton.extended(
-              onPressed: () =>
-                  pushScreen(context, const CreateListingScreen()),
+              onPressed: () => pushScreen(context, const CreateListingScreen()),
               backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
               icon: const Icon(Icons.add_rounded),
@@ -293,7 +292,9 @@ class _ListingCard extends StatelessWidget {
                     left: 10,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 4),
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.accent,
                         borderRadius: BorderRadius.circular(AppRadius.pill),
@@ -331,7 +332,9 @@ class _ListingCard extends StatelessWidget {
                       if (product.organic)
                         Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 6, vertical: 2),
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.turquoiseSoft,
                             borderRadius: BorderRadius.circular(AppRadius.pill),
@@ -339,8 +342,11 @@ class _ListingCard extends StatelessWidget {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(Icons.eco_rounded,
-                                  size: 11, color: AppColors.turquoise),
+                              const Icon(
+                                Icons.eco_rounded,
+                                size: 11,
+                                color: AppColors.turquoise,
+                              ),
                               const SizedBox(width: 3),
                               Text(
                                 'Asilia',
@@ -357,16 +363,19 @@ class _ListingCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      const Icon(Icons.inventory_2_outlined,
-                          size: 13, color: AppColors.muted),
-                      const SizedBox(width: 4),
-                      Text(
-                        product.quantityLabel,
-                        style: AppText.small,
+                      const Icon(
+                        Icons.inventory_2_outlined,
+                        size: 13,
+                        color: AppColors.muted,
                       ),
+                      const SizedBox(width: 4),
+                      Text(product.quantityLabel, style: AppText.small),
                       const SizedBox(width: AppSpacing.md),
-                      const Icon(Icons.location_on_outlined,
-                          size: 13, color: AppColors.muted),
+                      const Icon(
+                        Icons.location_on_outlined,
+                        size: 13,
+                        color: AppColors.muted,
+                      ),
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
@@ -441,10 +450,16 @@ class _ListingCard extends StatelessWidget {
                           );
                           if (confirm == true && context.mounted) {
                             state.removeProduct(product.id);
-                            showAppSnack(context, '${product.name} imeondolewa');
+                            showAppSnack(
+                              context,
+                              '${product.name} imeondolewa',
+                            );
                           }
                         },
-                        icon: const Icon(Icons.delete_outline_rounded, size: 20),
+                        icon: const Icon(
+                          Icons.delete_outline_rounded,
+                          size: 20,
+                        ),
                       ),
                     ],
                   ),

@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'dart:convert';
 
 import '../../data/models/farm.dart';
 import '../../data/models/post.dart';
@@ -17,10 +20,10 @@ class AppState extends ChangeNotifier {
   AppState({
     CatalogRepository repository = const CatalogRepository(),
     bool signedIn = false,
-  })  : _repo = repository,
-        _signedIn = signedIn,
-        _posts = repository.seededPosts,
-        _favorites = {'54 712 884', '76 330 512'};
+  }) : _repo = repository,
+       _signedIn = signedIn,
+       _posts = repository.seededPosts,
+       _favorites = {'54 712 884', '76 330 512'};
 
   final CatalogRepository _repo;
 
@@ -31,17 +34,37 @@ class AppState extends ChangeNotifier {
   Farm _farm = farmSeed();
   List<FarmExpense>? _expenses;
   final List<Product> _listings = [
-    mkP('12 418 900', 'Nyanya za Chamwino', 'mboga', 'nyanya', 'Nyanya',
-        1350, 'kilo', 'Baraka John Mwakyusa', 'Mkulima binafsi', 'Chamwino',
-        'Dodoma', 'Tenga 25kg · 10 yapo', 'vegetables.jpg',
-        desc: 'Nyanya mbichi zilizovunwa shamba la Baraka, Chamwino.',
-        verified: true, organic: true, views: 42, reviews: 3),
+    mkP(
+      '12 418 900',
+      'Nyanya za Chamwino',
+      'mboga',
+      'nyanya',
+      'Nyanya',
+      1350,
+      'kilo',
+      'Baraka John Mwakyusa',
+      'Mkulima binafsi',
+      'Chamwino',
+      'Dodoma',
+      'Tenga 25kg · 10 yapo',
+      'vegetables.jpg',
+      desc: 'Nyanya mbichi zilizovunwa shamba la Baraka, Chamwino.',
+      verified: true,
+      organic: true,
+      views: 42,
+      reviews: 3,
+    ),
   ];
   final List<CommunityPost> _posts;
   final List<AppNotification> _notifications = [...notificationsSeed];
   final Set<String> _favorites;
   final List<String> _recentlyViewed = [];
   final List<FarmActivity> _extraActivities = [];
+  final Set<String> _followedExperts = {};
+  List<FarmHarvest> _harvests = const [];
+  List<FarmSale> _sales = const [];
+  Locale _locale = const Locale('sw');
+  bool _loaded = false;
 
   CatalogRepository get repo => _repo;
 
@@ -49,23 +72,27 @@ class AppState extends ChangeNotifier {
   bool get onboarded => _onboarded;
   String get phone => _phone;
   UserProfile get user => _user;
+  Locale get locale => _locale;
+  bool get localeLoaded => _loaded;
 
   Farm get farm => Farm(
-        name: _farm.name,
-        region: _farm.region,
-        ward: _farm.ward,
-        sizeHa: _farm.sizeHa,
-        crops: _farm.crops,
-        livestock: _farm.livestock,
-        goal: _farm.goal,
-        monthlySales: _farm.monthlySales,
-        tasks: _farm.tasks,
-        activities: _extraActivities.isEmpty
-            ? _farm.activities
-            : [..._extraActivities, ..._farm.activities],
-        expenses: _expenses ?? _farm.expenses,
-        registered: _farm.registered,
-      );
+    name: _farm.name,
+    region: _farm.region,
+    ward: _farm.ward,
+    sizeHa: _farm.sizeHa,
+    crops: _farm.crops,
+    livestock: _farm.livestock,
+    goal: _farm.goal,
+    monthlySales: _farm.monthlySales,
+    tasks: _farm.tasks,
+    activities: _extraActivities.isEmpty
+        ? _farm.activities
+        : [..._extraActivities, ..._farm.activities],
+    expenses: _expenses ?? _farm.expenses,
+    harvests: _harvests,
+    sales: _sales,
+    registered: _farm.registered,
+  );
 
   List<Product> get products => [..._listings, ..._repo.products];
   List<Product> get myListings => List.unmodifiable(_listings);
@@ -85,6 +112,147 @@ class AppState extends ChangeNotifier {
   }
 
   int get favoriteCount => _favorites.length;
+  Set<String> get followedExperts => Set.unmodifiable(_followedExperts);
+
+  Future<void> loadPersistedData() async {
+    if (_loaded) return;
+    final prefs = await SharedPreferences.getInstance();
+    final language = prefs.getString('mkulima.language');
+    _locale = Locale(language == 'en' ? 'en' : 'sw');
+
+    final harvestJson = prefs.getString('mkulima.harvests');
+    if (harvestJson != null) {
+      _harvests = (jsonDecode(harvestJson) as List).map((item) {
+        final value = item as Map<String, dynamic>;
+        return FarmHarvest(
+          id: value['id'] as String,
+          crop: value['crop'] as String,
+          quantity: (value['quantity'] as num).toDouble(),
+          unit: value['unit'] as String,
+          date: value['date'] as String,
+        );
+      }).toList();
+    }
+    final saleJson = prefs.getString('mkulima.sales');
+    if (saleJson != null) {
+      _sales = (jsonDecode(saleJson) as List).map((item) {
+        final value = item as Map<String, dynamic>;
+        return FarmSale(
+          id: value['id'] as String,
+          title: value['title'] as String,
+          quantity: (value['quantity'] as num).toDouble(),
+          unit: value['unit'] as String,
+          amount: (value['amount'] as num).toDouble(),
+          date: value['date'] as String,
+        );
+      }).toList();
+    }
+    _followedExperts.addAll(
+      prefs.getStringList('mkulima.followedExperts') ?? [],
+    );
+    final farmJson = prefs.getString('mkulima.farm');
+    if (farmJson != null) {
+      final value = jsonDecode(farmJson) as Map<String, dynamic>;
+      final tasks = ((value['tasks'] ?? []) as List).map((item) {
+        final task = item as Map<String, dynamic>;
+        return FarmTask(
+          id: task['id'] as String,
+          title: task['title'] as String,
+          due: task['due'] as String,
+          type: task['type'] as String,
+          done: task['done'] as bool? ?? false,
+        );
+      }).toList();
+      final expenses = ((value['expenses'] ?? []) as List).map((item) {
+        final expense = item as Map<String, dynamic>;
+        return FarmExpense(
+          id: expense['id'] as String,
+          title: expense['title'] as String,
+          category: expense['category'] as String,
+          amount: (expense['amount'] as num).toDouble(),
+          date: expense['date'] as String,
+        );
+      }).toList();
+      final activities = ((value['activities'] ?? []) as List).map((item) {
+        final activity = item as Map<String, dynamic>;
+        return FarmActivity(
+          id: activity['id'] as String,
+          title: activity['title'] as String,
+          date: activity['date'] as String,
+          type: activity['type'] as String,
+          note: activity['note'] as String?,
+        );
+      }).toList();
+      _expenses = expenses;
+      _extraActivities
+        ..clear()
+        ..addAll(activities);
+      _farm = _farm.copyWith(tasks: tasks);
+    }
+    _loaded = true;
+    notifyListeners();
+  }
+
+  Future<void> setLocale(Locale locale) async {
+    _locale = Locale(locale.languageCode == 'en' ? 'en' : 'sw');
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('mkulima.language', _locale.languageCode);
+  }
+
+  Future<void> _saveFarmData() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      'mkulima.farm',
+      jsonEncode({
+        'tasks': _farm.tasks
+            .map(
+              (task) => {
+                'id': task.id,
+                'title': task.title,
+                'due': task.due,
+                'type': task.type,
+                'done': task.done,
+              },
+            )
+            .toList(),
+        'expenses': (_expenses ?? _farm.expenses)
+            .map(
+              (expense) => {
+                'id': expense.id,
+                'title': expense.title,
+                'category': expense.category,
+                'amount': expense.amount,
+                'date': expense.date,
+              },
+            )
+            .toList(),
+        'activities': _extraActivities
+            .map(
+              (activity) => {
+                'id': activity.id,
+                'title': activity.title,
+                'date': activity.date,
+                'type': activity.type,
+                'note': activity.note,
+              },
+            )
+            .toList(),
+      }),
+    );
+  }
+
+  bool isFollowingExpert(String author) => _followedExperts.contains(author);
+
+  Future<void> toggleExpertFollow(String author) async {
+    if (!_followedExperts.add(author)) _followedExperts.remove(author);
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(
+      'mkulima.followedExperts',
+      _followedExperts.toList(),
+    );
+  }
 
   void completeOnboarding() {
     _onboarded = true;
@@ -172,16 +340,66 @@ class AppState extends ChangeNotifier {
     ];
     _farm = _farm.copyWith(tasks: tasks);
     notifyListeners();
+    _saveFarmData();
   }
 
   void addExpense(FarmExpense expense) {
     _expenses = [...(_expenses ?? _farm.expenses), expense];
     notifyListeners();
+    _saveFarmData();
   }
 
   void addActivity(FarmActivity activity) {
     _extraActivities.insert(0, activity);
     notifyListeners();
+    _saveFarmData();
+  }
+
+  Future<void> addHarvest(FarmHarvest harvest) async {
+    _harvests = [harvest, ..._harvests];
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      'mkulima.harvests',
+      jsonEncode(
+        _harvests
+            .map(
+              (item) => {
+                'id': item.id,
+                'crop': item.crop,
+                'quantity': item.quantity,
+                'unit': item.unit,
+                'date': item.date,
+              },
+            )
+            .toList(),
+      ),
+    );
+    await _saveFarmData();
+  }
+
+  Future<void> addSale(FarmSale sale) async {
+    _sales = [sale, ..._sales];
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      'mkulima.sales',
+      jsonEncode(
+        _sales
+            .map(
+              (item) => {
+                'id': item.id,
+                'title': item.title,
+                'quantity': item.quantity,
+                'unit': item.unit,
+                'amount': item.amount,
+                'date': item.date,
+              },
+            )
+            .toList(),
+      ),
+    );
+    await _saveFarmData();
   }
 
   void registerFarm(Farm farm) {
@@ -189,6 +407,7 @@ class AppState extends ChangeNotifier {
     _expenses = farm.expenses;
     _extraActivities.clear();
     notifyListeners();
+    _saveFarmData();
   }
 
   void markNotificationRead(String id) {
@@ -220,7 +439,8 @@ class AppState extends ChangeNotifier {
       if (filter.verifiedOnly && !p.verified) return false;
       if (filter.query.trim().isNotEmpty) {
         final q = filter.query.toLowerCase();
-        final matches = p.name.toLowerCase().contains(q) ||
+        final matches =
+            p.name.toLowerCase().contains(q) ||
             p.subcategoryName.toLowerCase().contains(q) ||
             p.sellerName.toLowerCase().contains(q) ||
             p.region.toLowerCase().contains(q);
@@ -246,7 +466,7 @@ class AppState extends ChangeNotifier {
 /// Exposes [AppState] to the widget tree and rebuilds dependants on change.
 class AppScope extends InheritedNotifier<AppState> {
   const AppScope({super.key, required AppState state, required super.child})
-      : super(notifier: state);
+    : super(notifier: state);
 
   static AppState of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();

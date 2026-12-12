@@ -36,7 +36,9 @@ class _PestDiagnosisScreenState extends State<PestDiagnosisScreen> {
         final q = _query.toLowerCase();
         final matchName = item.name.toLowerCase().contains(q);
         final matchCrop = item.crop.toLowerCase().contains(q);
-        final matchSymptoms = item.symptoms.any((s) => s.toLowerCase().contains(q));
+        final matchSymptoms = item.symptoms.any(
+          (s) => s.toLowerCase().contains(q),
+        );
         return matchName || matchCrop || matchSymptoms;
       }
       return true;
@@ -45,9 +47,7 @@ class _PestDiagnosisScreenState extends State<PestDiagnosisScreen> {
     final crops = cropPestsDiseasesSeed.map((e) => e.crop).toSet().toList();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Magonjwa na Wadudu'),
-      ),
+      appBar: AppBar(title: const Text('Magonjwa na Wadudu')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.page,
@@ -202,8 +202,12 @@ class _PestDiseaseCard extends StatelessWidget {
                     const SizedBox(width: AppSpacing.xs),
                     MkPill(
                       label: item.severity,
-                      foreground: isDanger ? AppColors.danger : AppColors.accent,
-                      background: isDanger ? AppColors.dangerSoft : AppColors.accentSoft,
+                      foreground: isDanger
+                          ? AppColors.danger
+                          : AppColors.accent,
+                      background: isDanger
+                          ? AppColors.dangerSoft
+                          : AppColors.accentSoft,
                     ),
                   ],
                 ),
@@ -309,7 +313,10 @@ class _PestDetailPage extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.medication_liquid_rounded, color: AppColors.primaryDark),
+                const Icon(
+                  Icons.medication_liquid_rounded,
+                  color: AppColors.primaryDark,
+                ),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Text(item.solutionChemical, style: AppText.body),
@@ -345,9 +352,7 @@ class _PestDetailPage extends StatelessWidget {
               children: [
                 const Icon(Icons.shield_outlined, color: AppColors.accent),
                 const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Text(item.preventionTip, style: AppText.body),
-                ),
+                Expanded(child: Text(item.preventionTip, style: AppText.body)),
               ],
             ),
           ),

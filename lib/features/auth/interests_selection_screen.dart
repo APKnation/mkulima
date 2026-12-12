@@ -221,8 +221,9 @@ class _InterestsSelectionScreenState extends State<InterestsSelectionScreen> {
                                 padding: const EdgeInsets.all(8),
                                 decoration: BoxDecoration(
                                   color: item.color.withValues(alpha: 0.14),
-                                  borderRadius:
-                                      BorderRadius.circular(AppRadius.md),
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadius.md,
+                                  ),
                                 ),
                                 child: Icon(
                                   item.icon,

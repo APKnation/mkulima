@@ -56,7 +56,8 @@ class _SparklinePainter extends CustomPainter {
     final line = Path();
     for (var i = 0; i < values.length; i++) {
       final x = dx * i;
-      final y = size.height - ((values[i] - min) / range) * (size.height - 4) - 2;
+      final y =
+          size.height - ((values[i] - min) / range) * (size.height - 4) - 2;
       if (i == 0) {
         line.moveTo(x, y);
       } else {

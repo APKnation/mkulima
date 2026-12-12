@@ -13,6 +13,7 @@ import '../guides/guides_screen.dart';
 import '../marketplace/product_detail_screen.dart';
 import '../prices/price_widgets.dart';
 import '../prices/prices_screen.dart';
+import 'subcategory_detail_screen.dart';
 
 class CategoryDetailScreen extends StatefulWidget {
   const CategoryDetailScreen({super.key, required this.categoryId});
@@ -35,12 +36,15 @@ class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
     }
 
     final products = state.products
-        .where((p) =>
-            p.categoryId == category.id &&
-            (_subcategoryId == null || p.subcategoryId == _subcategoryId))
+        .where(
+          (p) =>
+              p.categoryId == category.id &&
+              (_subcategoryId == null || p.subcategoryId == _subcategoryId),
+        )
         .toList();
-    final guides =
-        state.repo.guides.where((g) => g.categoryId == category.id).toList();
+    final guides = state.repo.guides
+        .where((g) => g.categoryId == category.id)
+        .toList();
     final prices = state.repo.prices
         .where((p) => p.categoryId == category.id)
         .toList();
@@ -250,10 +254,15 @@ class _ProductsTab extends StatelessWidget {
               for (final sub in category.subcategories)
                 Padding(
                   padding: const EdgeInsets.only(right: AppSpacing.sm),
-                  child: FilterChip(
+                  child: ActionChip(
                     label: Text(sub.name),
-                    selected: selectedSubcategory == sub.id,
-                    onSelected: (_) => onSubcategory(sub.id),
+                    onPressed: () => pushScreen(
+                      context,
+                      SubcategoryDetailScreen(
+                        category: category,
+                        subcategory: sub,
+                      ),
+                    ),
                   ),
                 ),
             ],
@@ -263,8 +272,7 @@ class _ProductsTab extends StatelessWidget {
         if (products.isEmpty)
           _EmptyCategory(
             title: 'Hakuna bidhaa kwa sasa',
-            message:
-                'Bidhaa za kategoria hii zitaonekana hapa mara zikiwekwa sokoni.',
+            message: 'Bidhaa za kategoria hii zitaonekana hapa mara zikiwekwa sokoni.',
             onAction: () => pushScreen(context, const GuidesScreen()),
           )
         else
@@ -285,10 +293,8 @@ class _ProductsTab extends StatelessWidget {
                 favorite: AppScope.of(context).isFavorite(product.id),
                 onFavorite: () =>
                     AppScope.read(context).toggleFavorite(product.id),
-                onTap: () => pushScreen(
-                  context,
-                  ProductDetailScreen(product: product),
-                ),
+                onTap: () =>
+                    pushScreen(context, ProductDetailScreen(product: product)),
               );
             },
           ),
@@ -307,7 +313,8 @@ class _GuidesTab extends StatelessWidget {
     if (guides.isEmpty) {
       return const _EmptyCategory(
         title: 'Miongozo inakuja hivi karibuni',
-        message: 'Tunafanya kazi na wataalamu kuandaa miongozo ya kategoria hii.',
+        message:
+            'Tunafanya kazi na wataalamu kuandaa miongozo ya kategoria hii.',
       );
     }
     return ListView.separated(
@@ -419,7 +426,10 @@ class _EmptyCategory extends StatelessWidget {
           ),
           if (onAction != null) ...[
             const SizedBox(height: AppSpacing.md),
-            TextButton(onPressed: onAction, child: const Text('Vinjari miongozo')),
+            TextButton(
+              onPressed: onAction,
+              child: const Text('Vinjari miongozo'),
+            ),
           ],
         ],
       ),

@@ -31,7 +31,13 @@ AgriCategory _cat({
   );
 }
 
-Subcategory _sub(String id, String name, String nameEn, String image, int count) {
+Subcategory _sub(
+  String id,
+  String name,
+  String nameEn,
+  String image,
+  int count,
+) {
   return Subcategory(
     id: id,
     name: name,
@@ -84,6 +90,9 @@ final List<AgriCategory> categoriesSeed = [
       _sub('matikiti', 'Matikiti Maji', 'Watermelon', 'fruits.jpg', 27),
       _sub('mapapai', 'Mapapai', 'Pawpaw', 'fruits.jpg', 24),
       _sub('mapera', 'Mapera', 'Guava', 'fruits.jpg', 18),
+      _sub('tufaha', 'Tufaha', 'Apples', 'fruits.jpg', 15),
+      _sub('zabibu', 'Zabibu', 'Grapes', 'fruits.jpg', 12),
+      _sub('fenesi', 'Fenesi', 'Jackfruit', 'fruits.jpg', 10),
     ],
   ),
   _cat(
@@ -126,9 +135,23 @@ final List<AgriCategory> categoriesSeed = [
       _sub('kabichi', 'Kabichi', 'Cabbage', 'vegetables.jpg', 48),
       _sub('mchicha', 'Mchicha', 'Amaranth Greens', 'vegetables.jpg', 37),
       _sub('karoti', 'Karoti', 'Carrots', 'vegetables.jpg', 33),
-      _sub('pilipili-hoho', 'Pilipili Hoho', 'Bell Pepper', 'vegetables.jpg', 29),
+      _sub(
+        'pilipili-hoho',
+        'Pilipili Hoho',
+        'Bell Pepper',
+        'vegetables.jpg',
+        29,
+      ),
       _sub('bilinganya', 'Bilinganya', 'Eggplant', 'vegetables.jpg', 22),
       _sub('matango', 'Matango', 'Cucumber', 'vegetables.jpg', 16),
+      _sub('viazi', 'Viazi', 'Potatoes', 'vegetables.jpg', 45),
+      _sub(
+        'viazi-vitamu',
+        'Viazi Vitamu',
+        'Sweet Potatoes',
+        'vegetables.jpg',
+        31,
+      ),
     ],
   ),
   _cat(
@@ -144,7 +167,13 @@ final List<AgriCategory> categoriesSeed = [
     tint: AppColors.accent,
     count: 274,
     subs: [
-      _sub('kuku-broiler', 'Kuku Broiler', 'Broiler Chicken', 'poultry.jpg', 84),
+      _sub(
+        'kuku-broiler',
+        'Kuku Broiler',
+        'Broiler Chicken',
+        'poultry.jpg',
+        84,
+      ),
       _sub('kuku-waria', 'Kuku Waria', 'Improved Kienyeji', 'poultry.jpg', 69),
       _sub('kuku-wenyeji', 'Kuku Wenyeji', 'Local Chicken', 'poultry.jpg', 58),
       _sub('bata', 'Bata', 'Ducks', 'poultry.jpg', 26),
@@ -169,8 +198,20 @@ final List<AgriCategory> categoriesSeed = [
       _sub('kambale', 'Kambale', 'Sardines (Dagaa)', 'fisheries.jpg', 41),
       _sub('sangara', 'Sangara', 'Catfish', 'fisheries.jpg', 28),
       _sub('bwawa', 'Bwawa la Samaki', 'Fish Farming', 'fisheries.jpg', 22),
-      _sub('chakula-samaki', 'Chakula cha Samaki', 'Fish Feed', 'fisheries.jpg', 25),
-      _sub('vifaa-samaki', 'Vifaa vya Uvuvi', 'Fishing Gear', 'fisheries.jpg', 17),
+      _sub(
+        'chakula-samaki',
+        'Chakula cha Samaki',
+        'Fish Feed',
+        'fisheries.jpg',
+        25,
+      ),
+      _sub(
+        'vifaa-samaki',
+        'Vifaa vya Uvuvi',
+        'Fishing Gear',
+        'fisheries.jpg',
+        17,
+      ),
     ],
   ),
   _cat(
@@ -209,6 +250,29 @@ final List<AgriCategory> categoriesSeed = [
       _sub('mbegu', 'Mbegu', 'Seeds', 'inputs.jpg', 58),
       _sub('mbolea', 'Mbolea', 'Fertiliser', 'inputs.jpg', 41),
       _sub('dawa', 'Dawa za Wadudu', 'Pesticides', 'inputs.jpg', 27),
+      _sub('dawa-mimea', 'Dawa za Mimea', 'Herbicides', 'inputs.jpg', 19),
+      _sub(
+        'chakula-mifugo',
+        'Chakula cha Mifugo',
+        'Animal Feed',
+        'inputs.jpg',
+        36,
+      ),
+      _sub(
+        'umwagiliaji',
+        'Umwagiliaji',
+        'Irrigation Equipment',
+        'inputs.jpg',
+        24,
+      ),
+      _sub(
+        'dawa-mifugo',
+        'Dawa za Mifugo',
+        'Veterinary Medicines',
+        'inputs.jpg',
+        22,
+      ),
+      _sub('mashine', 'Mashine za Kilimo', 'Farm Machinery', 'inputs.jpg', 17),
       _sub('zana', 'Zana za Kilimo', 'Farm Tools', 'inputs.jpg', 38),
     ],
   ),
@@ -229,6 +293,15 @@ final List<AgriCategory> categoriesSeed = [
       _sub('bustani', 'Bustani za Nyumbani', 'Home Gardens', 'other.jpg', 24),
       _sub('huduma', 'Huduma za Kilimo', 'Agri Services', 'other.jpg', 26),
       _sub('usafirishaji', 'Usafirishaji', 'Transport', 'other.jpg', 15),
+      _sub('uyoga', 'Kilimo cha Uyoga', 'Mushroom Farming', 'other.jpg', 11),
+      _sub('kilimo-hai', 'Kilimo Hai', 'Organic Farming', 'other.jpg', 16),
+      _sub(
+        'usindikaji',
+        'Usindikaji wa Mazao',
+        'Agricultural Processing',
+        'other.jpg',
+        13,
+      ),
     ],
   ),
 ];

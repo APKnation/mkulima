@@ -14,23 +14,23 @@ class FarmScreen extends StatelessWidget {
   const FarmScreen({super.key});
 
   static IconData _taskIcon(String type) => switch (type) {
-        'umwagiliaji' => Icons.water_drop_outlined,
-        'chanjo' => Icons.vaccines_outlined,
-        'mbolea' => Icons.grass_rounded,
-        'mavuno' => Icons.agriculture_rounded,
-        'uondoaji' => Icons.cleaning_services_outlined,
-        'uuzaji' => Icons.payments_outlined,
-        _ => Icons.task_alt_rounded,
-      };
+    'umwagiliaji' => Icons.water_drop_outlined,
+    'chanjo' => Icons.vaccines_outlined,
+    'mbolea' => Icons.grass_rounded,
+    'mavuno' => Icons.agriculture_rounded,
+    'uondoaji' => Icons.cleaning_services_outlined,
+    'uuzaji' => Icons.payments_outlined,
+    _ => Icons.task_alt_rounded,
+  };
 
   static IconData _activityIcon(String type) => switch (type) {
-        'kupanda' => Icons.spa_outlined,
-        'mbolea' => Icons.grass_rounded,
-        'ufugaji' => Icons.pets_outlined,
-        'uuzaji' => Icons.payments_outlined,
-        'palizi' => Icons.cleaning_services_outlined,
-        _ => Icons.event_note_rounded,
-      };
+    'kupanda' => Icons.spa_outlined,
+    'mbolea' => Icons.grass_rounded,
+    'ufugaji' => Icons.pets_outlined,
+    'uuzaji' => Icons.payments_outlined,
+    'palizi' => Icons.cleaning_services_outlined,
+    _ => Icons.event_note_rounded,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -89,7 +89,9 @@ class FarmScreen extends StatelessWidget {
                       ),
                     ),
                     MkPill(
-                      label: farm.registered ? 'Mali Yako Imesajiliwa' : 'Haijasajiliwa',
+                      label: farm.registered
+                          ? 'Mali Yako Imesajiliwa'
+                          : 'Haijasajiliwa',
                       foreground: farm.registered
                           ? AppColors.primaryDeep
                           : AppColors.danger,
@@ -111,7 +113,9 @@ class FarmScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(AppRadius.md),
-                    border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.2),
+                    ),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -152,7 +156,9 @@ class FarmScreen extends StatelessWidget {
                           value: progress == 0.0 ? 0.25 : progress,
                           minHeight: 6,
                           backgroundColor: Colors.white24,
-                          valueColor: const AlwaysStoppedAnimation(AppColors.secondary),
+                          valueColor: const AlwaysStoppedAnimation(
+                            AppColors.secondary,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -194,7 +200,9 @@ class FarmScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppColors.accentSoft,
                 borderRadius: BorderRadius.circular(AppRadius.lg),
-                border: Border.all(color: AppColors.accent.withValues(alpha: 0.5)),
+                border: Border.all(
+                  color: AppColors.accent.withValues(alpha: 0.5),
+                ),
               ),
               child: Row(
                 children: [
@@ -210,11 +218,15 @@ class FarmScreen extends StatelessWidget {
                       children: [
                         Text(
                           'Kumbuka: Usalama wa Mazao Yako',
-                          style: AppText.bodyStrong.copyWith(color: const Color(0xFF523B02)),
+                          style: AppText.bodyStrong.copyWith(
+                            color: const Color(0xFF523B02),
+                          ),
                         ),
                         Text(
                           'Kuchelewa kuweka mbolea au kupulizia dawa kunaweza kupunguza hadi 30% ya mavuno yako ya msimu!',
-                          style: AppText.small.copyWith(color: const Color(0xFF523B02)),
+                          style: AppText.small.copyWith(
+                            color: const Color(0xFF523B02),
+                          ),
                         ),
                       ],
                     ),
@@ -299,13 +311,80 @@ class FarmScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.xl),
           Row(
             children: [
+              Expanded(child: Text('Mavuno na mauzo', style: AppText.h2)),
+              TextButton.icon(
+                onPressed: () =>
+                    showAppSheet(context, child: const _AddFarmRecordSheet()),
+                icon: const Icon(Icons.add_rounded, size: 18),
+                label: const Text('Rekodi'),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          MkCard(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            shadow: AppShadows.soft,
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: _RecordMetric(
+                        label: 'Jumla ya mavuno',
+                        value:
+                            '${farm.harvests.fold<double>(0, (sum, item) => sum + item.quantity).toStringAsFixed(0)} vitengo',
+                        icon: Icons.agriculture_rounded,
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: _RecordMetric(
+                        label: 'Mauzo halisi',
+                        value: formatTsh(farm.harvestSales),
+                        icon: Icons.payments_outlined,
+                      ),
+                    ),
+                  ],
+                ),
+                const Divider(),
+                if (farm.harvests.isEmpty && farm.sales.isEmpty)
+                  Text(
+                    'Bado hakuna mavuno au mauzo yaliyorekodiwa.',
+                    style: AppText.small,
+                  )
+                else
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final harvest in farm.harvests.take(3))
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Text(
+                            '${harvest.crop}: ${harvest.quantity} ${harvest.unit} · ${harvest.date}',
+                            style: AppText.bodyStrong,
+                          ),
+                        ),
+                      for (final sale in farm.sales.take(3))
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Text(
+                            '${sale.title}: ${sale.quantity} ${sale.unit} · ${formatTsh(sale.amount)}',
+                            style: AppText.bodyStrong,
+                          ),
+                        ),
+                    ],
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xl),
+          Row(
+            children: [
               Text('Gharama za hivi karibuni', style: AppText.h2),
               const Spacer(),
               TextButton.icon(
-                onPressed: () => showAppSheet(
-                  context,
-                  child: const _AddExpenseSheet(),
-                ),
+                onPressed: () =>
+                    showAppSheet(context, child: const _AddExpenseSheet()),
                 icon: const Icon(Icons.add_rounded, size: 18),
                 label: const Text('Ongeza'),
               ),
@@ -330,14 +409,10 @@ class FarmScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.xl),
           Row(
             children: [
-              Expanded(
-                child: Text('Shughuli za shambani', style: AppText.h2),
-              ),
+              Expanded(child: Text('Shughuli za shambani', style: AppText.h2)),
               TextButton.icon(
-                onPressed: () => showAppSheet(
-                  context,
-                  child: const _AddActivitySheet(),
-                ),
+                onPressed: () =>
+                    showAppSheet(context, child: const _AddActivitySheet()),
                 icon: const Icon(Icons.add_rounded, size: 18),
                 label: const Text('Ongeza'),
               ),
@@ -414,7 +489,12 @@ class _MoneyCard extends StatelessWidget {
             child: Icon(icon, size: 17, color: color),
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text(label, style: AppText.small, maxLines: 1, overflow: TextOverflow.ellipsis),
+          Text(
+            label,
+            style: AppText.small,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
           const SizedBox(height: 2),
           Text(
             formatCompact(signed ? value.abs() : value),
@@ -492,8 +572,9 @@ class _TaskRow extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: AppText.bodyStrong.copyWith(
                           color: task.done ? AppColors.muted : AppColors.ink,
-                          decoration:
-                              task.done ? TextDecoration.lineThrough : null,
+                          decoration: task.done
+                              ? TextDecoration.lineThrough
+                              : null,
                         ),
                       ),
                       Text(
@@ -593,9 +674,7 @@ class _ActivityRow extends StatelessWidget {
                 ),
                 child: Icon(icon, size: 17, color: AppColors.primaryDark),
               ),
-              Expanded(
-                child: Container(width: 2, color: AppColors.line),
-              ),
+              Expanded(child: Container(width: 2, color: AppColors.line)),
             ],
           ),
           const SizedBox(width: AppSpacing.md),
@@ -615,6 +694,188 @@ class _ActivityRow extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _RecordMetric extends StatelessWidget {
+  const _RecordMetric({
+    required this.label,
+    required this.value,
+    required this.icon,
+  });
+
+  final String label;
+  final String value;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceAlt,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 18, color: AppColors.primaryDark),
+          const SizedBox(height: 4),
+          Text(label, style: AppText.small),
+          Text(value, style: AppText.bodyStrong),
+        ],
+      ),
+    );
+  }
+}
+
+class _AddFarmRecordSheet extends StatefulWidget {
+  const _AddFarmRecordSheet();
+
+  @override
+  State<_AddFarmRecordSheet> createState() => _AddFarmRecordSheetState();
+}
+
+class _AddFarmRecordSheetState extends State<_AddFarmRecordSheet> {
+  final _title = TextEditingController();
+  final _quantity = TextEditingController();
+  final _amount = TextEditingController();
+  String _type = 'Mavuno';
+  String _unit = 'kilo';
+
+  @override
+  void dispose() {
+    _title.dispose();
+    _quantity.dispose();
+    _amount.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final title = _title.text.trim();
+    final quantity = double.tryParse(_quantity.text.replaceAll(',', '').trim());
+    if (title.isEmpty || quantity == null || quantity <= 0) {
+      showAppSnack(
+        context,
+        'Weka jina na kiasi sahihi',
+        isError: true,
+        icon: Icons.error_outline_rounded,
+      );
+      return;
+    }
+    final state = AppScope.read(context);
+    if (_type == 'Mavuno') {
+      await state.addHarvest(
+        FarmHarvest(
+          id: 'harvest-${DateTime.now().microsecondsSinceEpoch}',
+          crop: title,
+          quantity: quantity,
+          unit: _unit,
+          date: todayLabel(),
+        ),
+      );
+    } else {
+      final amount = double.tryParse(_amount.text.replaceAll(',', '').trim());
+      if (amount == null || amount <= 0) {
+        showAppSnack(
+          context,
+          'Weka kiasi cha mauzo',
+          isError: true,
+          icon: Icons.error_outline_rounded,
+        );
+        return;
+      }
+      await state.addSale(
+        FarmSale(
+          id: 'sale-${DateTime.now().microsecondsSinceEpoch}',
+          title: title,
+          quantity: quantity,
+          unit: _unit,
+          amount: amount,
+          date: todayLabel(),
+        ),
+      );
+    }
+    if (!mounted) return;
+    Navigator.of(context).pop();
+    showAppSnack(context, '$_type yamehifadhiwa');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.page,
+          0,
+          AppSpacing.page,
+          AppSpacing.xxl,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SheetHandle(),
+            const SizedBox(height: AppSpacing.lg),
+            const SheetHeader(
+              title: 'Rekodi mavuno au mauzo',
+              subtitle: 'Hifadhi matokeo ya shamba yako',
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            SegmentedButton<String>(
+              segments: const [
+                ButtonSegment(value: 'Mavuno', label: Text('Mavuno')),
+                ButtonSegment(value: 'Mauzo', label: Text('Mauzo')),
+              ],
+              selected: {_type},
+              onSelectionChanged: (value) =>
+                  setState(() => _type = value.first),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            TextField(
+              controller: _title,
+              decoration: const InputDecoration(
+                labelText: 'Zao, bidhaa au mteja',
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            TextField(
+              controller: _quantity,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(labelText: 'Kiasi'),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            DropdownButtonFormField<String>(
+              initialValue: _unit,
+              decoration: const InputDecoration(labelText: 'Kitengo'),
+              items: const [
+                DropdownMenuItem(value: 'kilo', child: Text('Kilo')),
+                DropdownMenuItem(value: 'gunia', child: Text('Gunia')),
+                DropdownMenuItem(value: 'lita', child: Text('Lita')),
+                DropdownMenuItem(value: 'kipande', child: Text('Vipande')),
+              ],
+              onChanged: (value) {
+                if (value != null) setState(() => _unit = value);
+              },
+            ),
+            if (_type == 'Mauzo') ...[
+              const SizedBox(height: AppSpacing.md),
+              TextField(
+                controller: _amount,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'Kiasi cha mauzo (TSh)',
+                ),
+              ),
+            ],
+            const SizedBox(height: AppSpacing.xl),
+            MkButton(label: 'Hifadhi rekodi', onPressed: _save),
+          ],
+        ),
       ),
     );
   }

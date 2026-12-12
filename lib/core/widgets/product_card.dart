@@ -74,10 +74,7 @@ class ProductCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 3),
-                Text(
-                  product.subcategoryName,
-                  style: AppText.small,
-                ),
+                Text(product.subcategoryName, style: AppText.small),
                 const SizedBox(height: AppSpacing.sm),
                 Row(
                   children: [
@@ -88,10 +85,7 @@ class ProductCard extends StatelessWidget {
                         fontSize: 17,
                       ),
                     ),
-                    Text(
-                      ' / ${product.unit}',
-                      style: AppText.small,
-                    ),
+                    Text(' / ${product.unit}', style: AppText.small),
                   ],
                 ),
                 const SizedBox(height: 4),

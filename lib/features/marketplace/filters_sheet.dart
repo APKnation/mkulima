@@ -87,7 +87,9 @@ class _FiltersSheetState extends State<FiltersSheet> {
             if (_limitPrice) ...[
               Text(
                 'Hadi ${formatTsh(_maxPrice)}',
-                style: AppText.bodyStrong.copyWith(color: AppColors.primaryDark),
+                style: AppText.bodyStrong.copyWith(
+                  color: AppColors.primaryDark,
+                ),
               ),
               Slider(
                 value: _maxPrice,
@@ -125,7 +127,10 @@ class _FiltersSheetState extends State<FiltersSheet> {
                     onChanged: (value) =>
                         setState(() => _availableOnly = value),
                     contentPadding: EdgeInsets.zero,
-                    title: Text('Bidhaa zilizopo tu', style: AppText.bodyStrong),
+                    title: Text(
+                      'Bidhaa zilizopo tu',
+                      style: AppText.bodyStrong,
+                    ),
                     subtitle: Text(
                       'Onyesha bidhaa zilizopo sokoni sasa',
                       style: AppText.small,
@@ -136,7 +141,10 @@ class _FiltersSheetState extends State<FiltersSheet> {
                     value: _verifiedOnly,
                     onChanged: (value) => setState(() => _verifiedOnly = value),
                     contentPadding: EdgeInsets.zero,
-                    title: Text('Wauzaji waliothibitishwa', style: AppText.bodyStrong),
+                    title: Text(
+                      'Wauzaji waliothibitishwa',
+                      style: AppText.bodyStrong,
+                    ),
                     subtitle: Text(
                       'Onyesha wauzaji wenye uthibitisho pekee',
                       style: AppText.small,

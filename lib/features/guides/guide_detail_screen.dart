@@ -306,9 +306,7 @@ class _StepRow extends StatelessWidget {
                 ),
               ),
               if (!isLast)
-                Expanded(
-                  child: Container(width: 2, color: AppColors.line),
-                ),
+                Expanded(child: Container(width: 2, color: AppColors.line)),
             ],
           ),
           const SizedBox(width: AppSpacing.md),

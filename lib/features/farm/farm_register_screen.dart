@@ -62,7 +62,9 @@ class _FarmRegisterScreenState extends State<FarmRegisterScreen> {
     _size = TextEditingController(text: farm.sizeHa.toString());
     _sales = TextEditingController(text: farm.monthlySales.round().toString());
     _goal = TextEditingController(text: farm.goal);
-    _region = regionsSeed.contains(farm.region) ? farm.region : regionsSeed.first;
+    _region = regionsSeed.contains(farm.region)
+        ? farm.region
+        : regionsSeed.first;
     _crops = {
       for (final crop in farm.crops)
         _cropOptions.contains(crop) ? crop : _cropOptions.first,
@@ -149,7 +151,9 @@ class _FarmRegisterScreenState extends State<FarmRegisterScreen> {
                 child: TextField(
                   controller: _size,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(labelText: 'Ukubwa (hekta)'),
+                  decoration: const InputDecoration(
+                    labelText: 'Ukubwa (hekta)',
+                  ),
                 ),
               ),
               const SizedBox(width: AppSpacing.md),

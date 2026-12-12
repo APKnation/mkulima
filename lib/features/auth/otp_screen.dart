@@ -81,10 +81,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 TextSpan(
                   text: 'Tumetuma msimbo wa tarakimu 4 kwa ',
                   children: [
-                    TextSpan(
-                      text: widget.phone,
-                      style: AppText.bodyStrong,
-                    ),
+                    TextSpan(text: widget.phone, style: AppText.bodyStrong),
                   ],
                 ),
                 style: AppText.body,
@@ -116,8 +113,7 @@ class _OtpScreenState extends State<OtpScreen> {
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
                               color: AppColors.surface,
-                              borderRadius:
-                                  BorderRadius.circular(AppRadius.md),
+                              borderRadius: BorderRadius.circular(AppRadius.md),
                               border: Border.all(
                                 color: i == _controller.text.length
                                     ? AppColors.primary

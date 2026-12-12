@@ -51,9 +51,7 @@ class _CropCalculatorScreenState extends State<CropCalculatorScreen> {
     final isProfitable = netProfit > 0;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Kikokotoo cha Faida'),
-      ),
+      appBar: AppBar(title: const Text('Kikokotoo cha Faida')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.page,
@@ -93,7 +91,9 @@ class _CropCalculatorScreenState extends State<CropCalculatorScreen> {
                       children: [
                         Text(
                           'Uchambuzi wa Makadirio (AI Ready)',
-                          style: AppText.bodyStrong.copyWith(color: Colors.white),
+                          style: AppText.bodyStrong.copyWith(
+                            color: Colors.white,
+                          ),
                         ),
                         const SizedBox(height: 2),
                         Text(
@@ -116,7 +116,8 @@ class _CropCalculatorScreenState extends State<CropCalculatorScreen> {
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: cropBudgetsSeed.length,
-                separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.sm),
+                separatorBuilder: (_, _) =>
+                    const SizedBox(width: AppSpacing.sm),
                 itemBuilder: (context, index) {
                   final t = cropBudgetsSeed[index];
                   final isSelected = t.id == _selectedTemplate.id;
@@ -146,7 +147,9 @@ class _CropCalculatorScreenState extends State<CropCalculatorScreen> {
                   ),
                   child: Text(
                     '${_acres.toStringAsFixed(1)} Ekari',
-                    style: AppText.bodyStrong.copyWith(color: AppColors.primaryDark),
+                    style: AppText.bodyStrong.copyWith(
+                      color: AppColors.primaryDark,
+                    ),
                   ),
                 ),
               ],
@@ -175,7 +178,9 @@ class _CropCalculatorScreenState extends State<CropCalculatorScreen> {
                       Text('Bei Tarajiwa ya Soko', style: AppText.bodyStrong),
                       Text(
                         formatTsh(_marketPrice),
-                        style: AppText.bodyStrong.copyWith(color: AppColors.primaryDark),
+                        style: AppText.bodyStrong.copyWith(
+                          color: AppColors.primaryDark,
+                        ),
                       ),
                     ],
                   ),
@@ -195,10 +200,15 @@ class _CropCalculatorScreenState extends State<CropCalculatorScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Mavuno Tarajiwa / Ekari', style: AppText.bodyStrong),
+                      Text(
+                        'Mavuno Tarajiwa / Ekari',
+                        style: AppText.bodyStrong,
+                      ),
                       Text(
                         '${_expectedYield.toInt()} ${_selectedTemplate.yieldUnit}',
-                        style: AppText.bodyStrong.copyWith(color: AppColors.accent),
+                        style: AppText.bodyStrong.copyWith(
+                          color: AppColors.accent,
+                        ),
                       ),
                     ],
                   ),
@@ -217,8 +227,12 @@ class _CropCalculatorScreenState extends State<CropCalculatorScreen> {
 
             // Financial summary Card
             MkCard(
-              color: isProfitable ? const Color(0xFFF1F8EE) : AppColors.dangerSoft,
-              borderColor: isProfitable ? const Color(0xFFC7E5BE) : AppColors.danger,
+              color: isProfitable
+                  ? const Color(0xFFF1F8EE)
+                  : AppColors.dangerSoft,
+              borderColor: isProfitable
+                  ? const Color(0xFFC7E5BE)
+                  : AppColors.danger,
               padding: const EdgeInsets.all(AppSpacing.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -229,14 +243,20 @@ class _CropCalculatorScreenState extends State<CropCalculatorScreen> {
                         isProfitable
                             ? Icons.trending_up_rounded
                             : Icons.trending_down_rounded,
-                        color: isProfitable ? AppColors.success : AppColors.danger,
+                        color: isProfitable
+                            ? AppColors.success
+                            : AppColors.danger,
                         size: 28,
                       ),
                       const SizedBox(width: AppSpacing.sm),
                       Text(
-                        isProfitable ? 'Makadirio ya Faida Halisi' : 'Tahadhari ya Hasara',
+                        isProfitable
+                            ? 'Makadirio ya Faida Halisi'
+                            : 'Tahadhari ya Hasara',
                         style: AppText.h3.copyWith(
-                          color: isProfitable ? AppColors.success : AppColors.danger,
+                          color: isProfitable
+                              ? AppColors.success
+                              : AppColors.danger,
                         ),
                       ),
                     ],
@@ -246,7 +266,9 @@ class _CropCalculatorScreenState extends State<CropCalculatorScreen> {
                     formatTsh(netProfit.abs()),
                     style: AppText.display.copyWith(
                       fontSize: 32,
-                      color: isProfitable ? AppColors.primaryDeep : AppColors.danger,
+                      color: isProfitable
+                          ? AppColors.primaryDeep
+                          : AppColors.danger,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xs),
@@ -272,20 +294,35 @@ class _CropCalculatorScreenState extends State<CropCalculatorScreen> {
             const SizedBox(height: AppSpacing.xl),
 
             // Itemized Costs
-            Text('Mgawanyo wa Gharama (${_acres.toStringAsFixed(1)} Ekari)', style: AppText.h3),
+            Text(
+              'Mgawanyo wa Gharama (${_acres.toStringAsFixed(1)} Ekari)',
+              style: AppText.h3,
+            ),
             const SizedBox(height: AppSpacing.sm),
             MkCard(
               shadow: AppShadows.soft,
               padding: const EdgeInsets.all(AppSpacing.md),
               child: Column(
                 children: [
-                  _CostBreakdownRow(label: 'Mbegu & Miche', value: formatTsh(seedCost)),
+                  _CostBreakdownRow(
+                    label: 'Mbegu & Miche',
+                    value: formatTsh(seedCost),
+                  ),
                   const Divider(),
-                  _CostBreakdownRow(label: 'Mbolea (DAP/UREA/CAN)', value: formatTsh(fertCost)),
+                  _CostBreakdownRow(
+                    label: 'Mbolea (DAP/UREA/CAN)',
+                    value: formatTsh(fertCost),
+                  ),
                   const Divider(),
-                  _CostBreakdownRow(label: 'Viuatilifu na Dawa', value: formatTsh(pestCost)),
+                  _CostBreakdownRow(
+                    label: 'Viuatilifu na Dawa',
+                    value: formatTsh(pestCost),
+                  ),
                   const Divider(),
-                  _CostBreakdownRow(label: 'Vibarua na Shughuli', value: formatTsh(laborCost)),
+                  _CostBreakdownRow(
+                    label: 'Vibarua na Shughuli',
+                    value: formatTsh(laborCost),
+                  ),
                 ],
               ),
             ),
@@ -338,10 +375,7 @@ class _CostBreakdownRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          label,
-          style: isBold ? AppText.bodyStrong : AppText.body,
-        ),
+        Text(label, style: isBold ? AppText.bodyStrong : AppText.body),
         Text(
           value,
           style: isBold

@@ -50,10 +50,10 @@ class CommunityPost {
   final bool isExpert;
 
   String get typeLabel => switch (type) {
-        'swali' => 'Swali',
-        'mafanikio' => 'Mafanikio',
-        _ => 'Ushauri',
-      };
+    'swali' => 'Swali',
+    'mafanikio' => 'Mafanikio',
+    _ => 'Ushauri',
+  };
 
   CommunityPost copyWith({
     int? likes,

@@ -59,7 +59,8 @@ class _EditListingScreenState extends State<EditListingScreen> {
     _location = TextEditingController(text: p.location);
     _description = TextEditingController(text: p.description);
     _minOrder = TextEditingController(
-        text: p.minOrder != null ? p.minOrder.toString() : '');
+      text: p.minOrder != null ? p.minOrder.toString() : '',
+    );
     _unit = _units.contains(p.unit) ? p.unit : _units.first;
     _region = p.region;
     _selectedImage = p.imageAsset;
@@ -130,12 +131,7 @@ class _EditListingScreenState extends State<EditListingScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Hariri bidhaa'),
-        actions: [
-          TextButton(
-            onPressed: _save,
-            child: const Text('Hifadhi'),
-          ),
-        ],
+        actions: [TextButton(onPressed: _save, child: const Text('Hifadhi'))],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
@@ -157,7 +153,9 @@ class _EditListingScreenState extends State<EditListingScreen> {
             shadow: const [],
             color: _available ? AppColors.primarySoft : AppColors.surfaceAlt,
             padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md, vertical: 4),
+              horizontal: AppSpacing.md,
+              vertical: 4,
+            ),
             child: SwitchListTile(
               value: _available,
               onChanged: (v) => setState(() => _available = v),
@@ -298,8 +296,7 @@ class _EditListingScreenState extends State<EditListingScreen> {
           MkCard(
             shadow: const [],
             color: AppColors.surfaceAlt,
-            padding:
-                const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
             child: Column(
               children: [
                 SwitchListTile(
@@ -309,8 +306,11 @@ class _EditListingScreenState extends State<EditListingScreen> {
                   activeColor: AppColors.turquoise,
                   title: Row(
                     children: [
-                      const Icon(Icons.eco_rounded,
-                          size: 16, color: AppColors.turquoise),
+                      const Icon(
+                        Icons.eco_rounded,
+                        size: 16,
+                        color: AppColors.turquoise,
+                      ),
                       const SizedBox(width: 6),
                       Text('Bidhaa asilia', style: AppText.bodyStrong),
                     ],
@@ -326,8 +326,7 @@ class _EditListingScreenState extends State<EditListingScreen> {
                   onChanged: (v) => setState(() => _negotiable = v),
                   contentPadding: EdgeInsets.zero,
                   activeColor: AppColors.primary,
-                  title:
-                      Text('Bei inajadiliwa', style: AppText.bodyStrong),
+                  title: Text('Bei inajadiliwa', style: AppText.bodyStrong),
                   subtitle: Text(
                     'Wanunuzi wanaweza kuwasiliana kujadili bei',
                     style: AppText.small,
@@ -347,8 +346,11 @@ class _EditListingScreenState extends State<EditListingScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.error_outline_rounded,
-                      size: 16, color: AppColors.danger),
+                  const Icon(
+                    Icons.error_outline_rounded,
+                    size: 16,
+                    color: AppColors.danger,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -376,8 +378,7 @@ class _EditListingScreenState extends State<EditListingScreen> {
               final confirm = await showConfirmDialog(
                 context,
                 title: 'Futa bidhaa?',
-                message:
-                    'Bidhaa hii itafutwa kabisa. Huwezi kuirejesha.',
+                message: 'Bidhaa hii itafutwa kabisa. Huwezi kuirejesha.',
                 confirmLabel: 'Futa',
                 destructive: true,
               );

@@ -22,9 +22,7 @@ class _AgriLogisticsScreenState extends State<AgriLogisticsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Usafirishaji na Maghala'),
-      ),
+      appBar: AppBar(title: const Text('Usafirishaji na Maghala')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.page,
@@ -93,14 +91,20 @@ class _AgriLogisticsScreenState extends State<AgriLogisticsScreen> {
           const SizedBox(height: AppSpacing.lg),
 
           if (_tabIndex == 0) ...[
-            Text('Wasafirishaji Waliothibitishwa (${initialLogisticsSeed.length})', style: AppText.h3),
+            Text(
+              'Wasafirishaji Waliothibitishwa (${initialLogisticsSeed.length})',
+              style: AppText.h3,
+            ),
             const SizedBox(height: AppSpacing.md),
             for (final trans in initialLogisticsSeed) ...[
               _TransporterCard(transporter: trans),
               const SizedBox(height: AppSpacing.md),
             ],
           ] else ...[
-            Text('Maghala ya Nafaka na Cold Storage (${initialWarehousesSeed.length})', style: AppText.h3),
+            Text(
+              'Maghala ya Nafaka na Cold Storage (${initialWarehousesSeed.length})',
+              style: AppText.h3,
+            ),
             const SizedBox(height: AppSpacing.md),
             for (final wh in initialWarehousesSeed) ...[
               _WarehouseCard(warehouse: wh),
@@ -147,9 +151,15 @@ class _TransporterCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Expanded(child: Text(transporter.name, style: AppText.h3)),
+                        Expanded(
+                          child: Text(transporter.name, style: AppText.h3),
+                        ),
                         if (transporter.verified)
-                          const Icon(Icons.verified_rounded, size: 16, color: AppColors.primary),
+                          const Icon(
+                            Icons.verified_rounded,
+                            size: 16,
+                            color: AppColors.primary,
+                          ),
                       ],
                     ),
                     Text(
@@ -232,9 +242,15 @@ class _WarehouseCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Expanded(child: Text(warehouse.name, style: AppText.h3)),
+                        Expanded(
+                          child: Text(warehouse.name, style: AppText.h3),
+                        ),
                         if (warehouse.verified)
-                          const Icon(Icons.verified_rounded, size: 16, color: AppColors.primary),
+                          const Icon(
+                            Icons.verified_rounded,
+                            size: 16,
+                            color: AppColors.primary,
+                          ),
                       ],
                     ),
                     Text(

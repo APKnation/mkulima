@@ -112,44 +112,43 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
           Expanded(
             child: !hasQuery && _filter.activeCount == 0
-                ? _Suggestions(onSelect: (value) {
-                    _controller.text = value;
-                    _search(value);
-                  })
+                ? _Suggestions(
+                    onSelect: (value) {
+                      _controller.text = value;
+                      _search(value);
+                    },
+                  )
                 : results.isEmpty
-                    ? _NoResults(query: _filter.query)
-                    : ListView(
-                        padding: const EdgeInsets.fromLTRB(
-                          AppSpacing.page,
-                          0,
-                          AppSpacing.page,
-                          AppSpacing.xxxl,
+                ? _NoResults(query: _filter.query)
+                : ListView(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.page,
+                      0,
+                      AppSpacing.page,
+                      AppSpacing.xxxl,
+                    ),
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                        child: Text(
+                          'Matokeo ${results.length}',
+                          style: AppText.small,
                         ),
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(
-                              bottom: AppSpacing.sm,
-                            ),
-                            child: Text(
-                              'Matokeo ${results.length}',
-                              style: AppText.small,
-                            ),
-                          ),
-                          for (final product in results) ...[
-                            ProductCard(
-                              product: product,
-                              favorite: state.isFavorite(product.id),
-                              onFavorite: () =>
-                                  state.toggleFavorite(product.id),
-                              onTap: () => pushScreen(
-                                context,
-                                ProductDetailScreen(product: product),
-                              ),
-                            ),
-                            const SizedBox(height: AppSpacing.md),
-                          ],
-                        ],
                       ),
+                      for (final product in results) ...[
+                        ProductCard(
+                          product: product,
+                          favorite: state.isFavorite(product.id),
+                          onFavorite: () => state.toggleFavorite(product.id),
+                          onTap: () => pushScreen(
+                            context,
+                            ProductDetailScreen(product: product),
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                      ],
+                    ],
+                  ),
           ),
         ],
       ),

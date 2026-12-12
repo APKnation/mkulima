@@ -104,7 +104,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 controller: _controller,
                 itemCount: _slides.length,
                 onPageChanged: (value) => setState(() => _index = value),
-                itemBuilder: (context, index) => _SlideView(slide: _slides[index]),
+                itemBuilder: (context, index) =>
+                    _SlideView(slide: _slides[index]),
               ),
             ),
             Padding(

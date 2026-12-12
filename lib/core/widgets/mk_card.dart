@@ -43,10 +43,7 @@ class MkCard extends StatelessWidget {
         boxShadow: shadow,
       ),
       clipBehavior: clip ? Clip.antiAlias : Clip.none,
-      child: Material(
-        color: Colors.transparent,
-        child: content,
-      ),
+      child: Material(color: Colors.transparent, child: content),
     );
   }
 }

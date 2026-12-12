@@ -2,11 +2,11 @@ enum ProductSort { newest, priceLow, priceHigh, popular }
 
 extension ProductSortLabel on ProductSort {
   String get label => switch (this) {
-        ProductSort.newest => 'Mpya zaidi',
-        ProductSort.priceLow => 'Bei: ndogo hadi kubwa',
-        ProductSort.priceHigh => 'Bei: kubwa hadi ndogo',
-        ProductSort.popular => 'Maarufu zaidi',
-      };
+    ProductSort.newest => 'Mpya zaidi',
+    ProductSort.priceLow => 'Bei: ndogo hadi kubwa',
+    ProductSort.priceHigh => 'Bei: kubwa hadi ndogo',
+    ProductSort.popular => 'Maarufu zaidi',
+  };
 }
 
 /// Filter state shared by listing, search and filter screens.

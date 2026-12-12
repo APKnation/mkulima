@@ -45,12 +45,13 @@ class _AgriReceiptsScreenState extends State<AgriReceiptsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final totalSales = _receipts.fold<double>(0, (sum, r) => sum + r.totalAmount);
+    final totalSales = _receipts.fold<double>(
+      0,
+      (sum, r) => sum + r.totalAmount,
+    );
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Risiti na Mauzo'),
-      ),
+      appBar: AppBar(title: const Text('Risiti na Mauzo')),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'create-receipt-fab',
         onPressed: _createNewReceipt,
@@ -114,10 +115,7 @@ class _AgriReceiptsScreenState extends State<AgriReceiptsScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Orodha ya Risiti', style: AppText.h2),
-              Text(
-                '${_receipts.length} Zilizotolewa',
-                style: AppText.small,
-              ),
+              Text('${_receipts.length} Zilizotolewa', style: AppText.small),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
@@ -125,7 +123,8 @@ class _AgriReceiptsScreenState extends State<AgriReceiptsScreen> {
           for (final rcpt in _receipts) ...[
             _ReceiptTile(
               receipt: rcpt,
-              onTap: () => pushScreen(context, _ReceiptDetailPage(receipt: rcpt)),
+              onTap: () =>
+                  pushScreen(context, _ReceiptDetailPage(receipt: rcpt)),
             ),
             const SizedBox(height: AppSpacing.md),
           ],
@@ -155,7 +154,9 @@ class _ReceiptTile extends StatelessWidget {
             children: [
               Text(
                 receipt.receiptNumber,
-                style: AppText.bodyStrong.copyWith(color: AppColors.primaryDark),
+                style: AppText.bodyStrong.copyWith(
+                  color: AppColors.primaryDark,
+                ),
               ),
               MkPill(
                 label: receipt.paymentMethod,
@@ -225,8 +226,14 @@ class _ReceiptDetailPage extends StatelessWidget {
 
                   // Customer details
                   _DetailRow(label: 'Mteja:', value: receipt.customerName),
-                  _DetailRow(label: 'Simu ya Mteja:', value: receipt.customerPhone),
-                  _DetailRow(label: 'Zao / Bidhaa:', value: receipt.productName),
+                  _DetailRow(
+                    label: 'Simu ya Mteja:',
+                    value: receipt.customerPhone,
+                  ),
+                  _DetailRow(
+                    label: 'Zao / Bidhaa:',
+                    value: receipt.productName,
+                  ),
                   _DetailRow(
                     label: 'Kiasi:',
                     value: '${receipt.quantity.toInt()} ${receipt.unit}',
@@ -235,7 +242,10 @@ class _ReceiptDetailPage extends StatelessWidget {
                     label: 'Bei kwa kipimo:',
                     value: formatTsh(receipt.unitPrice),
                   ),
-                  _DetailRow(label: 'Njia ya Malipo:', value: receipt.paymentMethod),
+                  _DetailRow(
+                    label: 'Njia ya Malipo:',
+                    value: receipt.paymentMethod,
+                  ),
                   _DetailRow(label: 'Hali ya Malipo:', value: receipt.status),
                   const Divider(height: AppSpacing.xl),
 
@@ -245,7 +255,9 @@ class _ReceiptDetailPage extends StatelessWidget {
                       Text('JUMLA KUU:', style: AppText.h2),
                       Text(
                         formatTsh(receipt.totalAmount),
-                        style: AppText.h2.copyWith(color: AppColors.primaryDeep),
+                        style: AppText.h2.copyWith(
+                          color: AppColors.primaryDeep,
+                        ),
                       ),
                     ],
                   ),
@@ -328,7 +340,8 @@ class _NewReceiptSheetState extends State<_NewReceiptSheet> {
 
   void _save() {
     final qty = double.tryParse(_quantity.text.trim()) ?? 0;
-    final price = double.tryParse(_unitPrice.text.replaceAll(',', '').trim()) ?? 0;
+    final price =
+        double.tryParse(_unitPrice.text.replaceAll(',', '').trim()) ?? 0;
 
     if (_customerName.text.trim().isEmpty || qty <= 0 || price <= 0) {
       showAppSnack(
@@ -343,7 +356,9 @@ class _NewReceiptSheetState extends State<_NewReceiptSheet> {
       id: 'rcpt-${DateTime.now().microsecondsSinceEpoch}',
       receiptNumber: 'MK-2026-${(DateTime.now().millisecond % 900) + 100}',
       customerName: _customerName.text.trim(),
-      customerPhone: _customerPhone.text.trim().isEmpty ? '0700 000 000' : _customerPhone.text.trim(),
+      customerPhone: _customerPhone.text.trim().isEmpty
+          ? '0700 000 000'
+          : _customerPhone.text.trim(),
       productName: _productName.text.trim(),
       quantity: qty,
       unit: _unit,
@@ -384,18 +399,24 @@ class _NewReceiptSheetState extends State<_NewReceiptSheet> {
             TextField(
               controller: _customerName,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(labelText: 'Jina la Mteja / Kampuni'),
+              decoration: const InputDecoration(
+                labelText: 'Jina la Mteja / Kampuni',
+              ),
             ),
             const SizedBox(height: AppSpacing.md),
             TextField(
               controller: _customerPhone,
               keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(labelText: 'Simu ya Mteja (Hiari)'),
+              decoration: const InputDecoration(
+                labelText: 'Simu ya Mteja (Hiari)',
+              ),
             ),
             const SizedBox(height: AppSpacing.md),
             TextField(
               controller: _productName,
-              decoration: const InputDecoration(labelText: 'Jina la Zao / Bidhaa'),
+              decoration: const InputDecoration(
+                labelText: 'Jina la Zao / Bidhaa',
+              ),
             ),
             const SizedBox(height: AppSpacing.md),
             Row(
@@ -404,7 +425,9 @@ class _NewReceiptSheetState extends State<_NewReceiptSheet> {
                   child: TextField(
                     controller: _quantity,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(labelText: 'Kiasi / Idadi'),
+                    decoration: const InputDecoration(
+                      labelText: 'Kiasi / Idadi',
+                    ),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.md),
@@ -412,7 +435,9 @@ class _NewReceiptSheetState extends State<_NewReceiptSheet> {
                   child: TextField(
                     controller: _unitPrice,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(labelText: 'Bei kwa Kipimo'),
+                    decoration: const InputDecoration(
+                      labelText: 'Bei kwa Kipimo',
+                    ),
                   ),
                 ),
               ],
@@ -424,9 +449,18 @@ class _NewReceiptSheetState extends State<_NewReceiptSheet> {
               items: const [
                 DropdownMenuItem(value: 'M-Pesa', child: Text('M-Pesa')),
                 DropdownMenuItem(value: 'Tigo Pesa', child: Text('Tigo Pesa')),
-                DropdownMenuItem(value: 'Airtel Money', child: Text('Airtel Money')),
-                DropdownMenuItem(value: 'Taslimu', child: Text('Taslimu (Cash)')),
-                DropdownMenuItem(value: 'Benki (NMB/CRDB)', child: Text('Benki (NMB/CRDB)')),
+                DropdownMenuItem(
+                  value: 'Airtel Money',
+                  child: Text('Airtel Money'),
+                ),
+                DropdownMenuItem(
+                  value: 'Taslimu',
+                  child: Text('Taslimu (Cash)'),
+                ),
+                DropdownMenuItem(
+                  value: 'Benki (NMB/CRDB)',
+                  child: Text('Benki (NMB/CRDB)'),
+                ),
               ],
               onChanged: (val) {
                 if (val != null) setState(() => _paymentMethod = val);

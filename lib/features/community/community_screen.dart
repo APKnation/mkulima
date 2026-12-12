@@ -96,7 +96,11 @@ class _CommunityScreenState extends State<CommunityScreen> {
 }
 
 class CommunityPostCard extends StatelessWidget {
-  const CommunityPostCard({super.key, required this.post, this.expanded = false});
+  const CommunityPostCard({
+    super.key,
+    required this.post,
+    this.expanded = false,
+  });
 
   final CommunityPost post;
   final bool expanded;
@@ -120,10 +124,7 @@ class CommunityPostCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                FarmerAvatar(
-                  initials: initialsOf(post.author),
-                  size: 42,
-                ),
+                FarmerAvatar(initials: initialsOf(post.author), size: 42),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
@@ -159,16 +160,40 @@ class CommunityPostCard extends StatelessWidget {
                   foreground: post.type == 'swali'
                       ? AppColors.info
                       : post.type == 'mafanikio'
-                          ? AppColors.success
-                          : AppColors.primaryDark,
+                      ? AppColors.success
+                      : AppColors.primaryDark,
                   background: post.type == 'swali'
                       ? AppColors.infoSoft
                       : post.type == 'mafanikio'
-                          ? AppColors.successSoft
-                          : AppColors.primarySoft,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      ? AppColors.successSoft
+                      : AppColors.primarySoft,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                 ),
+                if (post.isExpert) ...[
+                  const SizedBox(width: 6),
+                  TextButton(
+                    onPressed: () => state.toggleExpertFollow(post.author),
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(0, 32),
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      foregroundColor: state.isFollowingExpert(post.author)
+                          ? AppColors.muted
+                          : AppColors.primaryDark,
+                      backgroundColor: state.isFollowingExpert(post.author)
+                          ? AppColors.surfaceAlt
+                          : AppColors.primarySoft,
+                    ),
+                    child: Text(
+                      state.isFollowingExpert(post.author)
+                          ? 'Unamfuata'
+                          : 'Mfuate',
+                      style: AppText.label,
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -189,8 +214,10 @@ class CommunityPostCard extends StatelessWidget {
                   icon: Icons.eco_rounded,
                   foreground: AppColors.inkSoft,
                   background: AppColors.surfaceAlt,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                 ),
               ],
             ),
@@ -244,10 +271,8 @@ class CommunityPostCard extends StatelessWidget {
                   ),
                 ),
                 TextButton.icon(
-                  onPressed: () => showAppSheet(
-                    context,
-                    child: _ReplySheet(post: post),
-                  ),
+                  onPressed: () =>
+                      showAppSheet(context, child: _ReplySheet(post: post)),
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.primaryDark,
                     backgroundColor: AppColors.primarySoft,

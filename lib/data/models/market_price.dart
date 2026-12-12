@@ -40,6 +40,7 @@ class MarketPrice {
   final bool isVerified;
   final bool isIndicative;
 
-  String get sourceLabel =>
-      isIndicative ? 'Bei elekezi' : (isVerified ? 'Imethibitishwa' : 'Haijathibitishwa');
+  String get sourceLabel => isIndicative
+      ? 'Bei elekezi'
+      : (isVerified ? 'Imethibitishwa' : 'Haijathibitishwa');
 }

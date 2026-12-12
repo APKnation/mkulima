@@ -30,14 +30,18 @@ class _PricesScreenState extends State<PricesScreen> {
     final regions = all.map((p) => p.region).toSet().toList()..sort();
 
     final filtered = all
-        .where((p) =>
-            (_categoryId == null || p.categoryId == _categoryId) &&
-            (_region == null || p.region == _region))
+        .where(
+          (p) =>
+              (_categoryId == null || p.categoryId == _categoryId) &&
+              (_region == null || p.region == _region),
+        )
         .toList();
 
     final groups = <String, List<MarketPrice>>{};
     for (final price in filtered) {
-      groups.putIfAbsent('${price.commodity}|${price.unit}', () => []).add(price);
+      groups
+          .putIfAbsent('${price.commodity}|${price.unit}', () => [])
+          .add(price);
     }
 
     return Scaffold(
@@ -73,9 +77,7 @@ class _PricesScreenState extends State<PricesScreen> {
                   const SizedBox(width: 4),
                   Text(
                     _region ?? 'Mikoa yote',
-                    style: AppText.label.copyWith(
-                      color: AppColors.primaryDark,
-                    ),
+                    style: AppText.label.copyWith(color: AppColors.primaryDark),
                   ),
                 ],
               ),
@@ -176,10 +178,8 @@ class _CommodityCard extends StatelessWidget {
     final others = prices.skip(1).toList();
     return MkCard(
       shadow: AppShadows.soft,
-      onTap: () => showAppSheet(
-        context,
-        child: _PriceDetailSheet(prices: prices),
-      ),
+      onTap: () =>
+          showAppSheet(context, child: _PriceDetailSheet(prices: prices)),
       child: Column(
         children: [
           Row(
@@ -257,10 +257,7 @@ class _CommodityCard extends StatelessWidget {
               ChangeBadge(percent: lead.changePercent),
               const SizedBox(width: AppSpacing.sm),
               if (prices.length > 1)
-                Text(
-                  'Maeneo ${prices.length}',
-                  style: AppText.small,
-                ),
+                Text('Maeneo ${prices.length}', style: AppText.small),
               const Spacer(),
               Sparkline(values: lead.trend, width: 74, height: 28),
               const SizedBox(width: AppSpacing.sm),
