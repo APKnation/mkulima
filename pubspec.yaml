@@ -15,9 +15,13 @@ dependencies:
   material_ui: ^1.1.0
 
   cupertino_icons: ^1.0.8
+<<<<<<< Updated upstream
   shared_preferences: ^2.5.6
   intl: ^0.20.3
   cupertino_ui: ^1.1.8
+=======
+  shared_preferences: ^2.5.0
+>>>>>>> Stashed changes
 
 dev_dependencies:
   flutter_test:

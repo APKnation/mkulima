@@ -8,6 +8,7 @@ import '../../core/widgets/mk_card.dart';
 import '../../core/widgets/product_photo_picker.dart';
 import '../../data/models/product.dart';
 import '../../data/seed/misc_seed.dart';
+import '../../core/widgets/mk_alert.dart';
 
 const _units = [
   'kilo',
@@ -75,7 +76,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     final state = AppScope.read(context);
     final category = state.repo.category(_categoryId);
     final subcategory = state.repo.subcategory(
@@ -106,6 +107,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
     }
     setState(() => _error = null);
 
+<<<<<<< Updated upstream
     state.addProduct(
       Product(
         id: 'mine-${DateTime.now().microsecondsSinceEpoch}',
@@ -136,10 +138,48 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
         negotiable: _negotiable,
         minOrder: int.tryParse(_minOrder.text.trim()),
       ),
+=======
+    final navigator = Navigator.of(context);
+    final done = await runAction(
+      context,
+      loading: 'Inatangaza…',
+      action: () {
+        state.addProduct(
+          Product(
+            id: 'mine-${DateTime.now().microsecondsSinceEpoch}',
+            name: _name.text.trim(),
+            categoryId: category.id,
+            subcategoryId: subcategory.id,
+            subcategoryName: subcategory.name,
+            description: _description.text.trim().isEmpty
+                ? '${_name.text.trim()} kutoka ${_location.text.trim().isEmpty ? state.user.ward : _location.text.trim()}, $_region. '
+                    'Wasiliana na mfuzaji kwa maelezo zaidi.'
+                : _description.text.trim(),
+            price: price,
+            unit: _unit,
+            quantityLabel: _quantity.text.trim(),
+            location: _location.text.trim().isEmpty
+                ? state.user.ward
+                : _location.text.trim(),
+            region: _region!,
+            sellerName: state.user.name,
+            sellerPhone: state.user.phone,
+            sellerType: state.user.role,
+            listedAt: 'Leo',
+            imageAsset: _selectedImage ?? category.imageAsset,
+            rating: 0,
+            reviewCount: 0,
+            verified: state.user.verified,
+            organic: _organic,
+            negotiable: _negotiable,
+            minOrder: int.tryParse(_minOrder.text.trim()),
+          ),
+        );
+      },
+      success: 'Bidhaa yako imetangazwa sokoni',
+>>>>>>> Stashed changes
     );
-
-    Navigator.of(context).pop();
-    showAppSnack(context, 'Bidhaa yako imetangazwa sokoni');
+    if (done) navigator.pop();
   }
 
   @override

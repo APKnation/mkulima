@@ -13,6 +13,7 @@ import '../../core/widgets/mk_card.dart';
 import '../../core/widgets/mk_image.dart';
 import '../../core/widgets/product_card.dart';
 import '../../data/models/product.dart';
+import '../../core/widgets/mk_alert.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   const ProductDetailScreen({super.key, required this.product});
@@ -552,8 +553,9 @@ class _ContactSheetState extends State<_ContactSheet> {
             const SizedBox(height: AppSpacing.lg),
             MkButton(
               label: 'Hifadhi ujumbe',
+              showProgress: true,
               icon: Icons.send_rounded,
-              onPressed: () {
+              onPressed: () async {
                 if (_message.text.trim().length < 4) {
                   showAppSnack(
                     context,
@@ -563,9 +565,12 @@ class _ContactSheetState extends State<_ContactSheet> {
                   );
                   return;
                 }
-                final id = AppScope.read(context)
-                    .sendMessage(product, _message.text.trim());
+                final state = AppScope.read(context);
                 final navigator = Navigator.of(context);
+                final text = _message.text.trim();
+                await Future<void>.delayed(kActionDelay);
+                if (!mounted) return;
+                final id = state.sendMessage(product, text);
                 navigator.pop();
                 navigator.push(
                   MaterialPageRoute<void>(

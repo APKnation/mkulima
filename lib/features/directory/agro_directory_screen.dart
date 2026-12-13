@@ -197,11 +197,7 @@ class _DealerCard extends StatelessWidget {
                   icon: Icons.phone_rounded,
                   height: 44,
                   onPressed: () {
-                    showAppSnack(
-                      context,
-                      'Inapiga simu kwa ${dealer.name}: ${dealer.phone}',
-                      icon: Icons.phone_in_talk_rounded,
-                    );
+                    copyPhone(context, name: dealer.name, phone: dealer.phone);
                   },
                 ),
               ),

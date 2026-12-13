@@ -8,6 +8,7 @@ import '../../core/widgets/mk_card.dart';
 import '../../core/widgets/product_photo_picker.dart';
 import '../../data/models/product.dart';
 import '../../data/seed/misc_seed.dart';
+import '../../core/widgets/mk_alert.dart';
 
 const _units = [
   'kilo',
@@ -383,10 +384,15 @@ class _EditListingScreenState extends State<EditListingScreen> {
                 destructive: true,
               );
               if (confirm == true && context.mounted) {
-                AppScope.read(context).removeProduct(widget.product.id);
-                // pop edit screen then pop to listings
-                Navigator.of(context).pop();
-                showAppSnack(context, '${widget.product.name} imefutwa');
+                final state = AppScope.read(context);
+                final navigator = Navigator.of(context);
+                final done = await runAction(
+                  context,
+                  loading: 'Inafuta…',
+                  action: () => state.removeProduct(widget.product.id),
+                  success: '${widget.product.name} imefutwa',
+                );
+                if (done) navigator.pop();
               }
             },
           ),

@@ -6,6 +6,7 @@ import '../../core/utils/ui_helpers.dart';
 import '../../core/widgets/mk_button.dart';
 import '../../core/widgets/mk_card.dart';
 import 'privacy_screen.dart';
+import '../../core/widgets/mk_alert.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -15,10 +16,15 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
+<<<<<<< Updated upstream
   bool _priceAlerts = true;
   bool _weatherAlerts = true;
   bool _communityUpdates = false;
   bool _dataSaver = false;
+=======
+  String _language = 'Kiswahili';
+
+>>>>>>> Stashed changes
   @override
   Widget build(BuildContext context) {
     final state = AppScope.of(context);
@@ -34,6 +40,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           AppSpacing.xxxl,
         ),
         children: [
+<<<<<<< Updated upstream
           _MenuSectionHeader(title: 'Arifa'),
           const SizedBox(height: AppSpacing.sm),
           MkCard(
@@ -72,6 +79,100 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     'Mvua, joto na tahadhari za shambani',
                     style: AppText.small,
                   ),
+=======
+              _MenuSectionHeader(title: 'Arifa'),
+              const SizedBox(height: AppSpacing.sm),
+              MkCard(
+                shadow: AppShadows.soft,
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                child: Column(
+                  children: [
+                    SwitchListTile(
+                      value: AppScope.of(context).setting('priceAlerts', fallback: true),
+                      onChanged: (value) =>
+                          AppScope.read(context).setSetting('priceAlerts', value),
+                      contentPadding: EdgeInsets.zero,
+                      secondary: const Icon(Icons.trending_up_rounded, color: AppColors.primary),
+                      title: Text('Arifa za bei', style: AppText.bodyStrong),
+                      subtitle: Text(
+                        'Bei za mazao yako zinapobadilika',
+                        style: AppText.small,
+                      ),
+                    ),
+                    const Divider(),
+                    SwitchListTile(
+                      value: AppScope.of(context).setting('weatherAlerts', fallback: true),
+                      onChanged: (value) =>
+                          AppScope.read(context).setSetting('weatherAlerts', value),
+                      contentPadding: EdgeInsets.zero,
+                      secondary: const Icon(Icons.wb_cloudy_rounded, color: AppColors.info),
+                      title: Text('Arifa za hali ya hewa', style: AppText.bodyStrong),
+                      subtitle: Text(
+                        'Mvua, joto na tahadhari za shambani',
+                        style: AppText.small,
+                      ),
+                    ),
+                    const Divider(),
+                    SwitchListTile(
+                      value: AppScope.of(context).setting('community', fallback: false),
+                      onChanged: (value) =>
+                          AppScope.read(context).setSetting('community', value),
+                      contentPadding: EdgeInsets.zero,
+                      secondary: const Icon(Icons.forum_outlined, color: AppColors.accent),
+                      title: Text('Majibu ya jamii', style: AppText.bodyStrong),
+                      subtitle: Text(
+                        'Wakati mtu anajibu swali lako',
+                        style: AppText.small,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              _MenuSectionHeader(title: 'Lugha na data'),
+              const SizedBox(height: AppSpacing.sm),
+              MkCard(
+                shadow: AppShadows.soft,
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                child: Column(
+                  children: [
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(
+                        Icons.translate_rounded,
+                        color: AppColors.primaryDark,
+                      ),
+                      title: Text('Lugha ya mfumo', style: AppText.bodyStrong),
+                      subtitle: Text(_language, style: AppText.small),
+                      trailing: const Icon(
+                        Icons.chevron_right_rounded,
+                        color: AppColors.muted,
+                      ),
+                      onTap: () async {
+                        final selected = await showAppSheet<String>(
+                          context,
+                          child: _LanguageSheet(current: _language),
+                        );
+                        if (!context.mounted || selected == null) return;
+                        setState(() => _language = selected);
+                        showAppSnack(context, 'Lugha imebadilishwa: $selected');
+                      },
+                    ),
+                    const Divider(),
+                    SwitchListTile(
+                      value: AppScope.of(context).setting('dataSaver', fallback: false),
+                      onChanged: (value) =>
+                          AppScope.read(context).setSetting('dataSaver', value),
+                      contentPadding: EdgeInsets.zero,
+                      secondary: const Icon(Icons.data_saver_on_rounded, color: AppColors.muted),
+                      title: Text('Hifadhi data', style: AppText.bodyStrong),
+                      subtitle: Text(
+                        'Pakia picha zenye ubora wa chini kuokoa bando',
+                        style: AppText.small,
+                      ),
+                    ),
+                  ],
+>>>>>>> Stashed changes
                 ),
                 const Divider(),
                 SwitchListTile(
@@ -190,8 +291,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 destructive: true,
               );
               if (confirmed && context.mounted) {
-                AppScope.read(context).signOut();
-                Navigator.of(context).popUntil((route) => route.isFirst);
+                final state = AppScope.read(context);
+                final navigator = Navigator.of(context);
+                final done = await runAction(
+                  context,
+                  loading: 'Inatoka…',
+                  action: state.signOut,
+                  success: 'Umetoka kwenye akaunti',
+                );
+                if (done) navigator.popUntil((route) => route.isFirst);
               }
             },
           ),

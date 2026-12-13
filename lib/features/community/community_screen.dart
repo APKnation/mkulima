@@ -12,6 +12,7 @@ import '../../data/models/post.dart';
 import 'create_post_screen.dart';
 import 'experts_screen.dart';
 import 'post_detail_screen.dart';
+import '../../core/widgets/mk_alert.dart';
 
 class CommunityScreen extends StatefulWidget {
   const CommunityScreen({super.key});
@@ -344,7 +345,7 @@ class _ReplySheetState extends State<_ReplySheet> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     final text = _replyController.text.trim();
     if (text.length < 3) {
       setState(() => _error = 'Andika jibu lenye maelezo angalau herufi 3');
@@ -352,19 +353,25 @@ class _ReplySheetState extends State<_ReplySheet> {
     }
 
     final state = AppScope.read(context);
-    state.addComment(
-      widget.post.id,
-      CommunityComment(
-        id: 'c-${DateTime.now().microsecondsSinceEpoch}',
-        author: state.user.name,
-        role: '${state.user.role} · ${state.user.region}',
-        timeAgo: 'Sasa hivi',
-        text: text,
-      ),
+    final navigator = Navigator.of(context);
+    final done = await runAction(
+      context,
+      loading: 'Inatuma…',
+      action: () {
+        state.addComment(
+          widget.post.id,
+          CommunityComment(
+            id: 'c-${DateTime.now().microsecondsSinceEpoch}',
+            author: state.user.name,
+            role: '${state.user.role} · ${state.user.region}',
+            timeAgo: 'Sasa hivi',
+            text: text,
+          ),
+        );
+      },
+      success: 'Jibu lako limetumwa kwenye jamii ✓',
     );
-
-    Navigator.of(context).pop();
-    showAppSnack(context, 'Jibu lako limetumwa kwenye jamii ✓');
+    if (done) navigator.pop();
   }
 
   @override

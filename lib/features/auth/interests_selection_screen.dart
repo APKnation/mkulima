@@ -4,6 +4,7 @@ import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/ui_helpers.dart';
 import '../../core/widgets/mk_button.dart';
+import '../../core/widgets/mk_alert.dart';
 
 class _InterestItem {
   const _InterestItem({
@@ -97,7 +98,7 @@ class InterestsSelectionScreen extends StatefulWidget {
 class _InterestsSelectionScreenState extends State<InterestsSelectionScreen> {
   final Set<String> _selected = {'Mahindi & Nafaka', 'Mboga'};
 
-  void _finish({bool skip = false}) {
+  Future<void> _finish({bool skip = false}) async {
     final state = AppScope.read(context);
     if (!skip) {
       state.updateProfile(
@@ -108,9 +109,15 @@ class _InterestsSelectionScreenState extends State<InterestsSelectionScreen> {
         ),
       );
     }
-    state.signIn(widget.phone);
-    showAppSnack(context, 'Karibu Mkulima, akaunti yako imefunguliwa!');
-    Navigator.of(context).popUntil((route) => route.isFirst);
+    final navigator = Navigator.of(context);
+    final done = await runAction(
+      context,
+      loading: 'Inafungua akaunti…',
+      action: () => state.signIn(widget.phone),
+      success: 'Karibu Mkulima!',
+      message: 'Akaunti yako imefunguliwa.',
+    );
+    if (done) navigator.popUntil((route) => route.isFirst);
   }
 
   @override

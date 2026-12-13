@@ -6,6 +6,7 @@ import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/ui_helpers.dart';
 import '../../core/widgets/mk_button.dart';
+import '../../core/widgets/mk_alert.dart';
 
 class OtpScreen extends StatefulWidget {
   const OtpScreen({super.key, required this.phone});
@@ -50,7 +51,7 @@ class _OtpScreenState extends State<OtpScreen> {
     super.dispose();
   }
 
-  void _verify() {
+  Future<void> _verify() async {
     if (_controller.text.length < 4) {
       showAppSnack(
         context,
@@ -60,6 +61,9 @@ class _OtpScreenState extends State<OtpScreen> {
       );
       return;
     }
+    await Future<void>.delayed(kActionDelay);
+    if (!mounted) return;
+    showAppSnack(context, 'Umeingia kikamilifu');
     AppScope.read(context).signIn(widget.phone);
     Navigator.of(context).popUntil((route) => route.isFirst);
   }
@@ -137,6 +141,7 @@ class _OtpScreenState extends State<OtpScreen> {
               const SizedBox(height: AppSpacing.xxl),
               MkButton(
                 label: 'Thibitisha na ingia',
+                showProgress: true,
                 onPressed: _controller.text.length == 4 ? _verify : null,
               ),
               const SizedBox(height: AppSpacing.lg),
@@ -150,7 +155,7 @@ class _OtpScreenState extends State<OtpScreen> {
                         onPressed: () {
                           _controller.clear();
                           _startTimer();
-                          showAppSnack(context, 'Msimbo mpya umetumwa kwa SMS');
+                          showAppSnack(context, 'Toleo la majaribio: SMS haitumwi. Weka tarakimu 4 zozote.');
                         },
                         icon: const Icon(Icons.refresh_rounded, size: 18),
                         label: const Text('Tuma tena msimbo'),

@@ -26,6 +26,7 @@ import 'notifications_screen.dart';
 import '../messages/messages_screen.dart';
 import 'settings_screen.dart';
 import 'transactions_screen.dart';
+import '../../core/widgets/mk_alert.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -431,8 +432,15 @@ class ProfileScreen extends StatelessWidget {
                   destructive: true,
                 );
                 if (confirmed && context.mounted) {
-                  AppScope.read(context).signOut();
-                  Navigator.of(context).popUntil((route) => route.isFirst);
+                  final state = AppScope.read(context);
+                  final navigator = Navigator.of(context);
+                  final done = await runAction(
+                    context,
+                    loading: 'Inatoka…',
+                    action: state.signOut,
+                    success: 'Umetoka kwenye akaunti',
+                  );
+                  if (done) navigator.popUntil((route) => route.isFirst);
                 }
               },
             ),
@@ -623,7 +631,7 @@ class _EditProfileSheetState extends State<_EditProfileSheet> {
             const SizedBox(height: AppSpacing.xl),
             MkButton(
               label: 'Hifadhi mabadiliko',
-              onPressed: () {
+              onPressed: () async {
                 if (_name.text.trim().length < 3) {
                   showAppSnack(
                     context,
@@ -633,16 +641,21 @@ class _EditProfileSheetState extends State<_EditProfileSheet> {
                   );
                   return;
                 }
-                AppScope.read(context).updateProfile(
-                  widget.user.copyWith(
-                    name: _name.text.trim(),
-                    phone: _phone.text.trim(),
-                    email: _email.text.trim(),
-                    region: _region,
+                final state = AppScope.read(context);
+                final navigator = Navigator.of(context);
+                final done = await runAction(
+                  context,
+                  action: () => state.updateProfile(
+                    widget.user.copyWith(
+                      name: _name.text.trim(),
+                      phone: _phone.text.trim(),
+                      email: _email.text.trim(),
+                      region: _region,
+                    ),
                   ),
+                  success: 'Wasifu umehifadhiwa',
                 );
-                Navigator.of(context).pop();
-                showAppSnack(context, 'Wasifu umehifadhiwa');
+                if (done) navigator.pop();
               },
             ),
           ],

@@ -195,11 +195,7 @@ class _TransporterCard extends StatelessWidget {
             icon: Icons.phone_rounded,
             height: 44,
             onPressed: () {
-              showAppSnack(
-                context,
-                'Inapiga simu kwa dereva ${transporter.name}: ${transporter.phone}',
-                icon: Icons.phone_in_talk_rounded,
-              );
+              copyPhone(context, name: transporter.name, phone: transporter.phone);
             },
           ),
         ],
@@ -286,11 +282,7 @@ class _WarehouseCard extends StatelessWidget {
             icon: Icons.phone_rounded,
             height: 44,
             onPressed: () {
-              showAppSnack(
-                context,
-                'Inapiga simu kwa wasimamizi wa ghala: ${warehouse.phone}',
-                icon: Icons.phone_in_talk_rounded,
-              );
+              copyPhone(context, name: warehouse.name, phone: warehouse.phone);
             },
           ),
         ],

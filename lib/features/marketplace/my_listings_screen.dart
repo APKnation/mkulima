@@ -10,6 +10,7 @@ import '../../data/models/product.dart';
 import 'create_listing_screen.dart';
 import 'edit_listing_screen.dart';
 import 'product_detail_screen.dart';
+import '../../core/widgets/mk_alert.dart';
 
 class MyListingsScreen extends StatelessWidget {
   const MyListingsScreen({super.key});
@@ -280,8 +281,12 @@ class _ListingCard extends StatelessWidget {
                           EditListingScreen(product: product),
                         );
                         if (updated != null && context.mounted) {
-                          AppScope.read(context).updateProduct(updated);
-                          showAppSnack(context, 'Bidhaa imesasishwa ✓');
+                          final state = AppScope.read(context);
+                          await runAction(
+                            context,
+                            action: () => state.updateProduct(updated),
+                            success: 'Bidhaa imesasishwa',
+                          );
                         }
                       },
                     ),
@@ -403,8 +408,12 @@ class _ListingCard extends StatelessWidget {
                               EditListingScreen(product: product),
                             );
                             if (updated != null && context.mounted) {
-                              AppScope.read(context).updateProduct(updated);
-                              showAppSnack(context, 'Bidhaa imesasishwa ✓');
+                              final state = AppScope.read(context);
+                              await runAction(
+                                context,
+                                action: () => state.updateProduct(updated),
+                                success: 'Bidhaa imesasishwa',
+                              );
                             }
                           },
                         ),
@@ -449,10 +458,18 @@ class _ListingCard extends StatelessWidget {
                             destructive: true,
                           );
                           if (confirm == true && context.mounted) {
+<<<<<<< Updated upstream
                             state.removeProduct(product.id);
                             showAppSnack(
                               context,
                               '${product.name} imeondolewa',
+=======
+                            await runAction(
+                              context,
+                              loading: 'Inaondoa…',
+                              action: () => state.removeProduct(product.id),
+                              success: '${product.name} imeondolewa',
+>>>>>>> Stashed changes
                             );
                           }
                         },

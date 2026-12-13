@@ -16,8 +16,9 @@ class PrivacyScreen extends StatelessWidget {
     ),
     (
       'Taarifa unazoingiza',
-      'Bidhaa, ujumbe na kumbukumbu za shamba zinahifadhiwa kwa muda wakati '
-          'programu imefunguliwa. Zinapotea ukiifunga kabisa.'
+      'Wasifu, bidhaa, ujumbe na kumbukumbu za shamba zinahifadhiwa kwenye '
+          'simu hii. Zinabaki hata ukitoka kwenye akaunti, na zinafutwa '
+          'ukiondoa programu au data yake.'
     ),
     (
       'Kushiriki taarifa',

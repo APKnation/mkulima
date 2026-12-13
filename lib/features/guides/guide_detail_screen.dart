@@ -7,6 +7,7 @@ import '../../core/widgets/mk_button.dart';
 import '../../core/widgets/mk_card.dart';
 import '../../core/widgets/mk_image.dart';
 import '../../data/models/guide.dart';
+import '../../core/state/app_state.dart';
 
 class GuideDetailScreen extends StatefulWidget {
   const GuideDetailScreen({super.key, required this.guide});
@@ -18,11 +19,12 @@ class GuideDetailScreen extends StatefulWidget {
 }
 
 class _GuideDetailScreenState extends State<GuideDetailScreen> {
-  bool _saved = true;
 
   @override
   Widget build(BuildContext context) {
     final guide = widget.guide;
+    final state = AppScope.of(context);
+    final saved = state.isGuideSaved(guide.id);
     return Scaffold(
       body: SingleChildScrollView(
         padding: const EdgeInsets.only(bottom: AppSpacing.xxxl),
@@ -62,14 +64,14 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                               ),
                               const Spacer(),
                               _CircleButton(
-                                icon: _saved
+                                icon: saved
                                     ? Icons.bookmark_rounded
                                     : Icons.bookmark_border_rounded,
                                 onTap: () {
-                                  setState(() => _saved = !_saved);
+                                  state.toggleGuideSaved(guide.id);
                                   showAppSnack(
                                     context,
-                                    _saved
+                                    saved
                                         ? 'Mwongozo umehifadhiwa kwa matumizi bila mtandao'
                                         : 'Mwongozo umeondolewa kwenye kifaa',
                                   );
@@ -220,22 +222,22 @@ class _GuideDetailScreenState extends State<GuideDetailScreen> {
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   MkButton(
-                    label: _saved
+                    label: saved
                         ? 'Imehifadhiwa kwa matumizi bila mtandao'
                         : 'Hifadhi mwongozo huu',
-                    icon: _saved
+                    icon: saved
                         ? Icons.download_done_rounded
                         : Icons.download_rounded,
-                    variant: _saved
+                    variant: saved
                         ? MkButtonVariant.soft
                         : MkButtonVariant.primary,
                     onPressed: () {
-                      setState(() => _saved = !_saved);
+                      state.toggleGuideSaved(guide.id);
                       showAppSnack(
                         context,
-                        _saved
+                        state.isGuideSaved(guide.id)
                             ? 'Mwongozo umehifadhiwa'
-                            : 'Umwongozo umeondolewa',
+                            : 'Mwongozo umeondolewa',
                       );
                     },
                   ),

@@ -5,6 +5,7 @@ import '../../core/utils/ui_helpers.dart';
 import '../../core/widgets/mk_button.dart';
 import 'otp_screen.dart';
 import 'register_screen.dart';
+import '../../core/widgets/mk_alert.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -23,13 +24,16 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _continue() {
+  Future<void> _continue() async {
     final digits = _phone.text.replaceAll(RegExp(r'[^0-9]'), '');
     if (digits.length < 9) {
       setState(() => _error = 'Weka namba sahihi ya simu');
       return;
     }
     setState(() => _error = null);
+    await Future<void>.delayed(kActionDelay);
+    if (!mounted) return;
+    // Not awaited: the button stops loading as soon as the next screen opens.
     pushScreen(context, OtpScreen(phone: _phone.text.trim()));
   }
 
@@ -96,6 +100,7 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: AppSpacing.xxl),
               MkButton(
                 label: 'Endelea',
+                showProgress: true,
                 trailingIcon: Icons.arrow_forward_rounded,
                 onPressed: _continue,
               ),

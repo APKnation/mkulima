@@ -7,7 +7,8 @@ import '../../core/widgets/badges.dart';
 import '../../core/widgets/mk_button.dart';
 import '../../core/widgets/mk_card.dart';
 import '../../data/models/business_tools.dart';
-import '../../data/seed/business_tools_seed.dart';
+import '../../core/widgets/mk_alert.dart';
+import '../../core/state/app_state.dart';
 
 class PriceAlertsScreen extends StatefulWidget {
   const PriceAlertsScreen({super.key});
@@ -17,31 +18,9 @@ class PriceAlertsScreen extends StatefulWidget {
 }
 
 class _PriceAlertsScreenState extends State<PriceAlertsScreen> {
-  late List<PriceWatchAlert> _alerts;
-
-  @override
-  void initState() {
-    super.initState();
-    _alerts = List.from(initialPriceAlertsSeed);
-  }
-
-  void _toggleAlert(int index) {
-    setState(() {
-      final a = _alerts[index];
-      _alerts[index] = PriceWatchAlert(
-        id: a.id,
-        cropName: a.cropName,
-        market: a.market,
-        targetPrice: a.targetPrice,
-        condition: a.condition,
-        currentPrice: a.currentPrice,
-        active: !a.active,
-      );
-    });
-    showAppSnack(
-      context,
-      _alerts[index].active ? 'Arifa imewashwa' : 'Arifa imezimwa',
-    );
+  void _toggleAlert(PriceWatchAlert alert) {
+    AppScope.read(context).togglePriceAlert(alert.id);
+    showAppSnack(context, alert.active ? 'Arifa imezimwa' : 'Arifa imewashwa');
   }
 
   void _addNewAlert() {
@@ -49,11 +28,11 @@ class _PriceAlertsScreenState extends State<PriceAlertsScreen> {
       context,
       child: _NewAlertSheet(
         onAdded: (newAlert) {
-          setState(() => _alerts.add(newAlert));
-          showAppSnack(
+          final state = AppScope.read(context);
+          runAction(
             context,
-            'Arifa ya ${newAlert.cropName} imeongezwa',
-            icon: Icons.notifications_active_rounded,
+            action: () => state.addPriceAlert(newAlert),
+            success: 'Arifa ya ${newAlert.cropName} imeongezwa',
           );
         },
       ),
@@ -62,6 +41,7 @@ class _PriceAlertsScreenState extends State<PriceAlertsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final alerts = AppScope.of(context).priceAlerts;
     return Scaffold(
       appBar: AppBar(title: const Text('Arifa za Bei za Masoko')),
       floatingActionButton: FloatingActionButton.extended(
@@ -116,11 +96,19 @@ class _PriceAlertsScreenState extends State<PriceAlertsScreen> {
           ),
           const SizedBox(height: AppSpacing.xl),
 
-          Text('Arifa Zangu za Bei (${_alerts.length})', style: AppText.h2),
+          Text('Arifa Zangu za Bei (${alerts.length})', style: AppText.h2),
           const SizedBox(height: AppSpacing.md),
 
+<<<<<<< Updated upstream
           for (var i = 0; i < _alerts.length; i++) ...[
             _AlertCard(alert: _alerts[i], onToggle: () => _toggleAlert(i)),
+=======
+          for (var i = 0; i < alerts.length; i++) ...[
+            _AlertCard(
+              alert: alerts[i],
+              onToggle: () => _toggleAlert(alerts[i]),
+            ),
+>>>>>>> Stashed changes
             const SizedBox(height: AppSpacing.md),
           ],
         ],
@@ -241,8 +229,9 @@ class _NewAlertSheetState extends State<_NewAlertSheet> {
       active: true,
     );
 
-    widget.onAdded(alert);
+    // Close the sheet first so it cannot dismiss the loading dialog.
     Navigator.of(context).pop();
+    widget.onAdded(alert);
   }
 
   @override

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
@@ -5,7 +7,7 @@ import '../theme/app_theme.dart';
 enum MkButtonVariant { primary, outline, soft, gold, danger, ghost }
 
 /// Primary action component. Large touch target, clear hierarchy.
-class MkButton extends StatelessWidget {
+class MkButton extends StatefulWidget {
   const MkButton({
     super.key,
     required this.label,
@@ -16,20 +18,42 @@ class MkButton extends StatelessWidget {
     this.loading = false,
     this.height = 52,
     this.trailingIcon,
+    this.showProgress = false,
   });
 
   final String label;
-  final VoidCallback? onPressed;
+  /// With [showProgress], an async callback shows a spinner until it completes
+  /// and extra taps are ignored. Leave it off for callbacks that open a route.
+  final FutureOr<void> Function()? onPressed;
   final IconData? icon;
   final IconData? trailingIcon;
   final MkButtonVariant variant;
   final bool expand;
   final bool loading;
   final double height;
+  final bool showProgress;
+
+  @override
+  State<MkButton> createState() => _MkButtonState();
+}
+
+class _MkButtonState extends State<MkButton> {
+  bool _busy = false;
+
+  Future<void> _press() async {
+    final result = widget.onPressed?.call();
+    if (!widget.showProgress || result is! Future) return;
+    setState(() => _busy = true);
+    try {
+      await result;
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final (bg, fg, border) = switch (variant) {
+    final (bg, fg, border) = switch (widget.variant) {
       MkButtonVariant.primary => (
 <<<<<<< HEAD
         AppColors.primary,
@@ -69,25 +93,26 @@ class MkButton extends StatelessWidget {
       ),
     };
 
-    final enabled = onPressed != null && !loading;
+    final busy = widget.loading || _busy;
+    final enabled = widget.onPressed != null && !busy;
 
     final child = Row(
       mainAxisAlignment: MainAxisAlignment.center,
-      mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+      mainAxisSize: widget.expand ? MainAxisSize.max : MainAxisSize.min,
       children: [
-        if (loading)
+        if (busy)
           SizedBox(
             width: 18,
             height: 18,
             child: CircularProgressIndicator(strokeWidth: 2.2, color: fg),
           )
-        else if (icon != null) ...[
-          Icon(icon, size: 19, color: enabled ? fg : fg.withValues(alpha: 0.5)),
+        else if (widget.icon != null) ...[
+          Icon(widget.icon, size: 19, color: enabled ? fg : fg.withValues(alpha: 0.5)),
           const SizedBox(width: AppSpacing.sm),
         ],
         Flexible(
           child: Text(
-            label,
+            widget.label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppText.button.copyWith(
@@ -95,13 +120,17 @@ class MkButton extends StatelessWidget {
             ),
           ),
         ),
-        if (trailingIcon != null) ...[
+        if (widget.trailingIcon != null) ...[
           const SizedBox(width: AppSpacing.sm),
+<<<<<<< Updated upstream
           Icon(
             trailingIcon,
             size: 19,
             color: enabled ? fg : fg.withValues(alpha: 0.5),
           ),
+=======
+          Icon(widget.trailingIcon, size: 19, color: enabled ? fg : fg.withValues(alpha: 0.5)),
+>>>>>>> Stashed changes
         ],
       ],
     );
@@ -109,13 +138,13 @@ class MkButton extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.zero,
       child: Material(
-        color: enabled ? bg : bg.withValues(alpha: 0.55),
+        color: enabled || busy ? bg : bg.withValues(alpha: 0.55),
         borderRadius: BorderRadius.circular(AppRadius.md),
         child: InkWell(
-          onTap: enabled ? onPressed : null,
+          onTap: enabled ? _press : null,
           borderRadius: BorderRadius.circular(AppRadius.md),
           child: Container(
-            height: height,
+            height: widget.height,
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             alignment: Alignment.center,
             decoration: BoxDecoration(

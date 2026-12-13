@@ -6,6 +6,7 @@ import '../../core/utils/ui_helpers.dart';
 import '../../core/widgets/mk_button.dart';
 import '../../data/seed/misc_seed.dart';
 import 'interests_selection_screen.dart';
+import '../../core/widgets/mk_alert.dart';
 
 const _roles = [
   'Mkulima binafsi',
@@ -38,7 +39,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     if (_name.text.trim().length < 3) {
       setState(() => _error = 'Weka jina lako kamili');
       return;
@@ -52,6 +53,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
     setState(() => _error = null);
+    await Future<void>.delayed(kActionDelay);
+    if (!mounted) return;
 
     final phone = _phone.text.trim();
     final state = AppScope.read(context);
@@ -154,6 +157,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               const SizedBox(height: AppSpacing.xxl),
               MkButton(
                 label: 'Fungua akaunti',
+                showProgress: true,
                 icon: Icons.check_circle_outline_rounded,
                 onPressed: _submit,
               ),

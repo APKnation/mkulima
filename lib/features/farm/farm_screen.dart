@@ -10,6 +10,7 @@ import '../../core/widgets/mk_card.dart';
 import '../../data/models/farm.dart';
 import 'farm_records_screen.dart';
 import 'farm_register_screen.dart';
+import '../../core/widgets/mk_alert.dart';
 
 class FarmScreen extends StatelessWidget {
   const FarmScreen({super.key});
@@ -942,7 +943,7 @@ class _AddExpenseSheetState extends State<AddExpenseSheet> {
     super.dispose();
   }
 
-  void _save() {
+  Future<void> _save() async {
     final amount = double.tryParse(_amount.text.replaceAll(',', '').trim());
     if (_title.text.trim().isEmpty || amount == null || amount <= 0) {
       showAppSnack(
@@ -953,17 +954,23 @@ class _AddExpenseSheetState extends State<AddExpenseSheet> {
       );
       return;
     }
-    AppScope.read(context).addExpense(
-      FarmExpense(
-        id: 'expense-${DateTime.now().microsecondsSinceEpoch}',
-        title: _title.text.trim(),
-        category: _category,
-        amount: amount,
-        date: todayLabel(),
-      ),
+    final navigator = Navigator.of(context);
+    final done = await runAction(
+      context,
+      action: () {
+        AppScope.read(context).addExpense(
+          FarmExpense(
+            id: 'expense-${DateTime.now().microsecondsSinceEpoch}',
+            title: _title.text.trim(),
+            category: _category,
+            amount: amount,
+            date: todayLabel(),
+          ),
+        );
+      },
+      success: 'Gharama imerekodiwa',
     );
-    Navigator.of(context).pop();
-    showAppSnack(context, 'Gharama imerekodiwa');
+    if (done) navigator.pop();
   }
 
   @override
@@ -1056,7 +1063,7 @@ class _AddActivitySheetState extends State<AddActivitySheet> {
     super.dispose();
   }
 
-  void _save() {
+  Future<void> _save() async {
     if (_title.text.trim().length < 3) {
       showAppSnack(
         context,
@@ -1066,17 +1073,23 @@ class _AddActivitySheetState extends State<AddActivitySheet> {
       );
       return;
     }
-    AppScope.read(context).addActivity(
-      FarmActivity(
-        id: 'act-${DateTime.now().microsecondsSinceEpoch}',
-        title: _title.text.trim(),
-        date: todayLabel(),
-        type: _type,
-        note: _note.text.trim().isEmpty ? null : _note.text.trim(),
-      ),
+    final navigator = Navigator.of(context);
+    final done = await runAction(
+      context,
+      action: () {
+        AppScope.read(context).addActivity(
+          FarmActivity(
+            id: 'act-${DateTime.now().microsecondsSinceEpoch}',
+            title: _title.text.trim(),
+            date: todayLabel(),
+            type: _type,
+            note: _note.text.trim().isEmpty ? null : _note.text.trim(),
+          ),
+        );
+      },
+      success: 'Shughuli imeongezwa kwenye kumbukumbu',
     );
-    Navigator.of(context).pop();
-    showAppSnack(context, 'Shughuli imeongezwa kwenye kumbukumbu');
+    if (done) navigator.pop();
   }
 
   @override

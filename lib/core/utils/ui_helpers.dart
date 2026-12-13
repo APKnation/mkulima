@@ -1,6 +1,11 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/mk_alert.dart';
+import '../widgets/mk_button.dart';
 
 /// Pushes a full-screen route with the app's standard transition.
 Future<T?> pushScreen<T>(BuildContext context, Widget screen) {
@@ -15,11 +20,16 @@ void showAppSnack(
   IconData icon = Icons.check_circle_rounded,
   bool isError = false,
 }) {
+  // Errors need attention and must show above bottom sheets.
+  if (isError) {
+    unawaited(showAlert(context, type: MkAlertType.error, title: message));
+    return;
+  }
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
-        backgroundColor: isError ? AppColors.danger : AppColors.primaryDeep,
+        backgroundColor: AppColors.primaryDeep,
         duration: const Duration(seconds: 3),
         content: Row(
           children: [
@@ -62,28 +72,31 @@ Future<bool> showConfirmDialog(
 }) async {
   final result = await showDialog<bool>(
     context: context,
-    builder: (context) => AlertDialog(
-      title: Text(title),
-      content: Text(message),
-      actionsPadding: const EdgeInsets.fromLTRB(
-        AppSpacing.lg,
-        0,
-        AppSpacing.lg,
-        AppSpacing.md,
-      ),
+    builder: (context) => MkAlert(
+      type: destructive ? MkAlertType.warning : MkAlertType.info,
+      title: title,
+      message: message,
       actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context, false),
-          child: Text(cancelLabel),
-        ),
-        TextButton(
+        MkButton(
+          label: confirmLabel,
+          variant:
+              destructive ? MkButtonVariant.danger : MkButtonVariant.primary,
           onPressed: () => Navigator.pop(context, true),
+<<<<<<< Updated upstream
           style: TextButton.styleFrom(
             foregroundColor: destructive
                 ? AppColors.danger
                 : AppColors.primaryDark,
           ),
           child: Text(confirmLabel),
+=======
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        MkButton(
+          label: cancelLabel,
+          variant: MkButtonVariant.ghost,
+          onPressed: () => Navigator.pop(context, false),
+>>>>>>> Stashed changes
         ),
       ],
     ),
@@ -145,4 +158,19 @@ class SheetHeader extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Puts a number on the clipboard so the farmer can dial it.
+Future<void> copyPhone(
+  BuildContext context, {
+  required String name,
+  required String phone,
+}) async {
+  unawaited(Clipboard.setData(ClipboardData(text: phone)));
+  await showAlert(
+    context,
+    type: MkAlertType.success,
+    title: 'Namba imenakiliwa',
+    message: '$name: $phone. Fungua simu yako upige.',
+  );
 }

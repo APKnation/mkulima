@@ -10,6 +10,7 @@ import '../../core/widgets/mk_card.dart';
 import '../../data/models/farm.dart';
 import '../../data/models/records.dart';
 import 'farm_screen.dart';
+import '../../core/widgets/mk_alert.dart';
 
 /// Full farm ledger: tasks, activities, expenses, harvests and sales.
 class FarmRecordsScreen extends StatefulWidget {
@@ -64,8 +65,12 @@ class _FarmRecordsScreenState extends State<FarmRecordsScreen>
       destructive: true,
     );
     if (confirmed && mounted) {
-      remove();
-      showAppSnack(context, 'Rekodi imefutwa');
+      await runAction(
+        context,
+        loading: 'Inafuta…',
+        action: remove,
+        success: 'Rekodi imefutwa',
+      );
     }
   }
 
@@ -397,10 +402,12 @@ class _RecordFormState extends State<_RecordForm> {
     );
   }
 
-  void _save() {
+  Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     final state = AppScope.read(context);
     final id = '${widget.kind.name}-${DateTime.now().microsecondsSinceEpoch}';
+    final navigator = Navigator.of(context);
+    void record() {
     switch (widget.kind) {
       case _FormKind.task:
         state.addTask(
@@ -433,8 +440,14 @@ class _RecordFormState extends State<_RecordForm> {
           ),
         );
     }
-    showAppSnack(context, 'Rekodi imehifadhiwa');
-    Navigator.of(context).pop();
+    }
+
+    final done = await runAction(
+      context,
+      action: record,
+      success: 'Rekodi imehifadhiwa',
+    );
+    if (done) navigator.pop();
   }
 
   @override

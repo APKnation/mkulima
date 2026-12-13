@@ -7,6 +7,7 @@ import '../../core/widgets/mk_button.dart';
 import '../../core/widgets/mk_card.dart';
 import '../../core/widgets/mk_image.dart';
 import '../../data/models/post.dart';
+import '../../core/widgets/mk_alert.dart';
 
 class CreatePostScreen extends StatefulWidget {
   const CreatePostScreen({super.key});
@@ -34,7 +35,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     if (_content.text.trim().length < 10) {
       setState(() => _error = 'Andika maelezo ya kutosha (herufi 10+)');
       return;
@@ -45,21 +46,28 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
     }
     final state = AppScope.read(context);
     final category = state.repo.category(_categoryId);
-    state.addPost(
-      CommunityPost(
-        id: 'post-${DateTime.now().microsecondsSinceEpoch}',
-        author: state.user.name,
-        role: '${state.user.role} · ${state.user.region}',
-        location: state.user.ward,
-        timeAgo: 'Sasa hivi',
-        content: _content.text.trim(),
-        categoryLabel: category?.name ?? 'Kilimo',
-        type: _type,
-        imageAsset: _attachImage ? category?.imageAsset : null,
-      ),
+    final navigator = Navigator.of(context);
+    final done = await runAction(
+      context,
+      loading: 'Inachapisha…',
+      action: () {
+        state.addPost(
+          CommunityPost(
+            id: 'post-${DateTime.now().microsecondsSinceEpoch}',
+            author: state.user.name,
+            role: '${state.user.role} · ${state.user.region}',
+            location: state.user.ward,
+            timeAgo: 'Sasa hivi',
+            content: _content.text.trim(),
+            categoryLabel: category?.name ?? 'Kilimo',
+            type: _type,
+            imageAsset: _attachImage ? category?.imageAsset : null,
+          ),
+        );
+      },
+      success: 'Chapisho lako limewekwa kwenye jamii',
     );
-    Navigator.of(context).pop();
-    showAppSnack(context, 'Chapisho lako limewekwa kwenye jamii');
+    if (done) navigator.pop();
   }
 
   @override

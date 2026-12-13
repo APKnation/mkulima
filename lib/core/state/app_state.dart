@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -13,6 +15,10 @@ import '../../data/seed/farm_seed.dart';
 import '../../data/seed/misc_seed.dart';
 import '../../data/seed/products_seed.dart';
 import '../utils/formatters.dart';
+import '../../data/models/business_tools.dart';
+import '../../data/seed/business_tools_seed.dart';
+import '../../data/services/app_storage.dart';
+import '../../data/services/codecs.dart';
 
 /// Central, dependency-free application state.
 ///
@@ -22,10 +28,24 @@ class AppState extends ChangeNotifier {
   AppState({
     CatalogRepository repository = const CatalogRepository(),
     bool signedIn = false,
+<<<<<<< Updated upstream
   }) : _repo = repository,
        _signedIn = signedIn,
        _posts = repository.seededPosts,
        _favorites = {'54 712 884', '76 330 512'};
+=======
+    AppStorage? storage,
+  })  : _repo = repository,
+        _storage = storage,
+        _signedIn = signedIn,
+        _posts = repository.seededPosts,
+        _favorites = {'54 712 884', '76 330 512'} {
+    _restore();
+  }
+
+  final AppStorage? _storage;
+  bool _savePending = false;
+>>>>>>> Stashed changes
 
   final CatalogRepository _repo;
 
@@ -78,6 +98,17 @@ class AppState extends ChangeNotifier {
   List<FarmHarvest> get harvests => List.unmodifiable(_harvests);
   List<Conversation> get conversations => List.unmodifiable(_conversations);
   bool isFollowing(String name) => _following.contains(name);
+
+  final List<AgriReceipt> _receipts = [...initialReceiptsSeed];
+  final List<PriceWatchAlert> _priceAlerts = [...initialPriceAlertsSeed];
+  final Set<String> _removedGuides = {};
+  final Map<String, bool> _settings = {};
+
+  List<AgriReceipt> get receipts => List.unmodifiable(_receipts);
+  List<PriceWatchAlert> get priceAlerts => List.unmodifiable(_priceAlerts);
+  bool isGuideSaved(String id) => !_removedGuides.contains(id);
+  bool setting(String key, {bool fallback = false}) =>
+      _settings[key] ?? fallback;
 
   CatalogRepository get repo => _repo;
 
@@ -526,6 +557,164 @@ class AppState extends ChangeNotifier {
       ),
     );
     notifyListeners();
+  }
+
+  void addReceipt(AgriReceipt receipt) {
+    _receipts.insert(0, receipt);
+    notifyListeners();
+  }
+
+  void addPriceAlert(PriceWatchAlert alert) {
+    _priceAlerts.add(alert);
+    notifyListeners();
+  }
+
+  void togglePriceAlert(String id) {
+    final index = _priceAlerts.indexWhere((a) => a.id == id);
+    if (index < 0) return;
+    final a = _priceAlerts[index];
+    _priceAlerts[index] = PriceWatchAlert(
+      id: a.id,
+      cropName: a.cropName,
+      market: a.market,
+      targetPrice: a.targetPrice,
+      condition: a.condition,
+      currentPrice: a.currentPrice,
+      active: !a.active,
+    );
+    notifyListeners();
+  }
+
+  void toggleGuideSaved(String id) {
+    if (!_removedGuides.remove(id)) _removedGuides.add(id);
+    notifyListeners();
+  }
+
+  void setSetting(String key, bool value) {
+    _settings[key] = value;
+    notifyListeners();
+  }
+
+  // ── Persistence ────────────────────────────────────────────────────────────
+
+  /// Every change is saved; several changes in one frame cost one write.
+  @override
+  void notifyListeners() {
+    super.notifyListeners();
+    if (_storage == null || _savePending) return;
+    _savePending = true;
+    scheduleMicrotask(_save);
+  }
+
+  Future<void> _save() async {
+    _savePending = false;
+    try {
+      await _storage!.write(_snapshot());
+    } on Object catch (error) {
+      debugPrint('Could not save state: $error');
+    }
+  }
+
+  Json _snapshot() => {
+        'signedIn': _signedIn,
+        'onboarded': _onboarded,
+        'phone': _phone,
+        'user': _user.toJson(),
+        'farm': _farm.toJson(),
+        'expenses': _expenses == null
+            ? null
+            : _farm.copyWith(expenses: _expenses).toJson()['expenses'],
+        'activities':
+            _farm.copyWith(activities: _extraActivities).toJson()['activities'],
+        'removedActivities': _removedActivities.toList(),
+        'listings': [for (final p in _listings) p.toJson()],
+        'posts': [for (final p in _posts) p.toJson()],
+        'readNotifications': [
+          for (final n in _notifications)
+            if (n.read) n.id,
+        ],
+        'favorites': _favorites.toList(),
+        'recentlyViewed': _recentlyViewed,
+        'sales': [for (final s in _sales) s.toJson()],
+        'harvests': [for (final h in _harvests) h.toJson()],
+        'conversations': [for (final c in _conversations) c.toJson()],
+        'following': _following.toList(),
+        'receipts': [for (final r in _receipts) r.toJson()],
+        'priceAlerts': [for (final a in _priceAlerts) a.toJson()],
+        'removedGuides': _removedGuides.toList(),
+        'settings': _settings,
+      };
+
+  void _restore() {
+    final data = _storage?.read();
+    if (data == null) return;
+    try {
+      // Decode everything first so bad data cannot leave a half-loaded state.
+      final user = userFromJson(data['user'] as Json);
+      final farm = farmFromJson(data['farm'] as Json);
+      final expenses = data['expenses'] == null
+          ? null
+          : farmFromJson({...data['farm'] as Json, 'expenses': data['expenses']})
+              .expenses;
+      final activities = farmFromJson(
+        {...data['farm'] as Json, 'activities': data['activities']},
+      ).activities;
+      final listings = decodeList(data['listings'], productFromJson);
+      final posts = decodeList(data['posts'], postFromJson);
+      final sales = decodeList(data['sales'], saleFromJson);
+      final harvests = decodeList(data['harvests'], harvestFromJson);
+      final chats = decodeList(data['conversations'], conversationFromJson);
+      final receipts = decodeList(data['receipts'], receiptFromJson);
+      final alerts = decodeList(data['priceAlerts'], priceAlertFromJson);
+      final read = decodeStrings(data['readNotifications']).toSet();
+      final favorites = decodeStrings(data['favorites']);
+      final viewed = decodeStrings(data['recentlyViewed']);
+      final removedActivities = decodeStrings(data['removedActivities']);
+      final following = decodeStrings(data['following']);
+      final removedGuides = decodeStrings(data['removedGuides']);
+      final settings = (data['settings'] as Json).cast<String, bool>();
+      final signedIn = data['signedIn'] as bool;
+      final onboarded = data['onboarded'] as bool;
+      final phone = data['phone'] as String;
+
+      _signedIn = signedIn;
+      _onboarded = onboarded;
+      _phone = phone;
+      _user = user;
+      _farm = farm;
+      _expenses = expenses;
+      _extraActivities.addAll(activities);
+      _removedActivities.addAll(removedActivities);
+      _listings
+        ..clear()
+        ..addAll(listings);
+      _posts
+        ..clear()
+        ..addAll(posts);
+      for (var i = 0; i < _notifications.length; i++) {
+        if (read.contains(_notifications[i].id)) {
+          _notifications[i] = _notifications[i].copyWith(read: true);
+        }
+      }
+      _favorites
+        ..clear()
+        ..addAll(favorites);
+      _recentlyViewed.addAll(viewed);
+      _sales.addAll(sales);
+      _harvests.addAll(harvests);
+      _conversations.addAll(chats);
+      _following.addAll(following);
+      _receipts
+        ..clear()
+        ..addAll(receipts);
+      _priceAlerts
+        ..clear()
+        ..addAll(alerts);
+      _removedGuides.addAll(removedGuides);
+      _settings.addAll(settings);
+    } on Object catch (error) {
+      debugPrint('Ignoring unreadable saved state: $error');
+    }
   }
 
   void toggleFollow(String name) {

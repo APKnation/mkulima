@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_theme.dart';
@@ -7,7 +8,8 @@ import '../../core/widgets/badges.dart';
 import '../../core/widgets/mk_button.dart';
 import '../../core/widgets/mk_card.dart';
 import '../../data/models/business_tools.dart';
-import '../../data/seed/business_tools_seed.dart';
+import '../../core/widgets/mk_alert.dart';
+import '../../core/state/app_state.dart';
 
 class AgriReceiptsScreen extends StatefulWidget {
   const AgriReceiptsScreen({super.key});
@@ -17,26 +19,18 @@ class AgriReceiptsScreen extends StatefulWidget {
 }
 
 class _AgriReceiptsScreenState extends State<AgriReceiptsScreen> {
-  late List<AgriReceipt> _receipts;
-
-  @override
-  void initState() {
-    super.initState();
-    _receipts = List.from(initialReceiptsSeed);
-  }
 
   void _createNewReceipt() {
     showAppSheet(
       context,
       child: _NewReceiptSheet(
         onCreated: (newReceipt) {
-          setState(() {
-            _receipts.insert(0, newReceipt);
-          });
-          showAppSnack(
+          final state = AppScope.read(context);
+          runAction(
             context,
-            'Risiti #${newReceipt.receiptNumber} imetengenezwa kikamilifu',
-            icon: Icons.check_circle_outline_rounded,
+            loading: 'Inatengeneza risiti…',
+            action: () => state.addReceipt(newReceipt),
+            success: 'Risiti #${newReceipt.receiptNumber} imetengenezwa',
           );
         },
       ),
@@ -45,10 +39,15 @@ class _AgriReceiptsScreenState extends State<AgriReceiptsScreen> {
 
   @override
   Widget build(BuildContext context) {
+<<<<<<< Updated upstream
     final totalSales = _receipts.fold<double>(
       0,
       (sum, r) => sum + r.totalAmount,
     );
+=======
+    final receipts = AppScope.of(context).receipts;
+    final totalSales = receipts.fold<double>(0, (sum, r) => sum + r.totalAmount);
+>>>>>>> Stashed changes
 
     return Scaffold(
       appBar: AppBar(title: const Text('Risiti na Mauzo')),
@@ -103,7 +102,7 @@ class _AgriReceiptsScreenState extends State<AgriReceiptsScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${_receipts.length} risiti zimetolewa mwezi huu',
+                  '${receipts.length} risiti zimetolewa mwezi huu',
                   style: AppText.small.copyWith(color: Colors.white70),
                 ),
               ],
@@ -115,12 +114,19 @@ class _AgriReceiptsScreenState extends State<AgriReceiptsScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Orodha ya Risiti', style: AppText.h2),
+<<<<<<< Updated upstream
               Text('${_receipts.length} Zilizotolewa', style: AppText.small),
+=======
+              Text(
+                '${receipts.length} Zilizotolewa',
+                style: AppText.small,
+              ),
+>>>>>>> Stashed changes
             ],
           ),
           const SizedBox(height: AppSpacing.md),
 
-          for (final rcpt in _receipts) ...[
+          for (final rcpt in receipts) ...[
             _ReceiptTile(
               receipt: rcpt,
               onTap: () =>
@@ -269,13 +275,23 @@ class _ReceiptDetailPage extends StatelessWidget {
               children: [
                 Expanded(
                   child: MkButton(
-                    label: 'Tuma kwa SMS / WhatsApp',
+                    label: 'Nakili risiti kwa SMS / WhatsApp',
                     icon: Icons.share_rounded,
                     onPressed: () {
-                      showAppSnack(
+                      Clipboard.setData(
+                        ClipboardData(
+                          text: 'Risiti #${receipt.receiptNumber}\n'
+                              '${receipt.customerName}\n'
+                              '${receipt.productName}: ${receipt.quantity} ${receipt.unit}\n'
+                              'Jumla: ${formatTsh(receipt.totalAmount)} (${receipt.status})\n'
+                              '${receipt.date}',
+                        ),
+                      );
+                      showAlert(
                         context,
-                        'Risiti #${receipt.receiptNumber} imeshirikiwa kwa ${receipt.customerName}',
-                        icon: Icons.send_rounded,
+                        type: MkAlertType.success,
+                        title: 'Risiti imenakiliwa',
+                        message: 'Fungua SMS au WhatsApp kisha bandika.',
                       );
                     },
                   ),
@@ -369,8 +385,9 @@ class _NewReceiptSheetState extends State<_NewReceiptSheet> {
       status: 'Imelipwa',
     );
 
-    widget.onCreated(newReceipt);
+    // Close the sheet first so it cannot dismiss the loading dialog.
     Navigator.of(context).pop();
+    widget.onCreated(newReceipt);
   }
 
   @override

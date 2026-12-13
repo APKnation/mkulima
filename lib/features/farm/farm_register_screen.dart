@@ -6,6 +6,7 @@ import '../../core/utils/ui_helpers.dart';
 import '../../core/widgets/mk_button.dart';
 import '../../data/models/farm.dart';
 import '../../data/seed/misc_seed.dart';
+import '../../core/widgets/mk_alert.dart';
 
 const _cropOptions = [
   'Mahindi',
@@ -86,7 +87,7 @@ class _FarmRegisterScreenState extends State<FarmRegisterScreen> {
     super.dispose();
   }
 
-  void _save() {
+  Future<void> _save() async {
     final size = double.tryParse(_size.text.trim());
     final sales = double.tryParse(_sales.text.replaceAll(',', '').trim());
     if (_name.text.trim().length < 3) {
@@ -100,23 +101,29 @@ class _FarmRegisterScreenState extends State<FarmRegisterScreen> {
     setState(() => _error = null);
 
     final current = _state.farm;
-    _state.registerFarm(
-      Farm(
-        name: _name.text.trim(),
-        region: _region,
-        ward: _ward.text.trim().isEmpty ? current.ward : _ward.text.trim(),
-        sizeHa: size,
-        crops: _crops.toList(),
-        livestock: _livestock.toList(),
-        goal: _goal.text.trim().isEmpty ? current.goal : _goal.text.trim(),
-        monthlySales: sales ?? current.monthlySales,
-        tasks: current.tasks,
-        activities: current.activities,
-        expenses: current.expenses,
-      ),
+    final navigator = Navigator.of(context);
+    final done = await runAction(
+      context,
+      action: () {
+        _state.registerFarm(
+          Farm(
+            name: _name.text.trim(),
+            region: _region,
+            ward: _ward.text.trim().isEmpty ? current.ward : _ward.text.trim(),
+            sizeHa: size,
+            crops: _crops.toList(),
+            livestock: _livestock.toList(),
+            goal: _goal.text.trim().isEmpty ? current.goal : _goal.text.trim(),
+            monthlySales: sales ?? current.monthlySales,
+            tasks: current.tasks,
+            activities: current.activities,
+            expenses: current.expenses,
+          ),
+        );
+      },
+      success: 'Taarifa za shamba zimehifadhiwa',
     );
-    Navigator.of(context).pop();
-    showAppSnack(context, 'Taarifa za shamba zimehifadhiwa');
+    if (done) navigator.pop();
   }
 
   @override
