@@ -6,11 +6,13 @@ import 'dart:convert';
 import '../../data/models/farm.dart';
 import '../../data/models/post.dart';
 import '../../data/models/product.dart';
+import '../../data/models/records.dart';
 import '../../data/models/user.dart';
 import '../../data/repositories/catalog_repository.dart';
 import '../../data/seed/farm_seed.dart';
 import '../../data/seed/misc_seed.dart';
 import '../../data/seed/products_seed.dart';
+import '../utils/formatters.dart';
 
 /// Central, dependency-free application state.
 ///
@@ -66,6 +68,17 @@ class AppState extends ChangeNotifier {
   Locale _locale = const Locale('sw');
   bool _loaded = false;
 
+  final List<FarmSale> _sales = [];
+  final List<FarmHarvest> _harvests = [];
+  final List<Conversation> _conversations = [];
+  final Set<String> _following = {};
+  final Set<String> _removedActivities = {};
+
+  List<FarmSale> get sales => List.unmodifiable(_sales);
+  List<FarmHarvest> get harvests => List.unmodifiable(_harvests);
+  List<Conversation> get conversations => List.unmodifiable(_conversations);
+  bool isFollowing(String name) => _following.contains(name);
+
   CatalogRepository get repo => _repo;
 
   bool get signedIn => _signedIn;
@@ -76,6 +89,7 @@ class AppState extends ChangeNotifier {
   bool get localeLoaded => _loaded;
 
   Farm get farm => Farm(
+<<<<<<< HEAD
     name: _farm.name,
     region: _farm.region,
     ward: _farm.ward,
@@ -93,6 +107,26 @@ class AppState extends ChangeNotifier {
     sales: _sales,
     registered: _farm.registered,
   );
+=======
+        name: _farm.name,
+        region: _farm.region,
+        ward: _farm.ward,
+        sizeHa: _farm.sizeHa,
+        crops: _farm.crops,
+        livestock: _farm.livestock,
+        goal: _farm.goal,
+        monthlySales: _sales.fold(
+          _farm.monthlySales,
+          (sum, sale) => sum + sale.amount,
+        ),
+        tasks: _farm.tasks,
+        activities: [..._extraActivities, ..._farm.activities]
+            .where((a) => !_removedActivities.contains(a.id))
+            .toList(),
+        expenses: _expenses ?? _farm.expenses,
+        registered: _farm.registered,
+      );
+>>>>>>> 563c58f (ui improved)
 
   List<Product> get products => [..._listings, ..._repo.products];
   List<Product> get myListings => List.unmodifiable(_listings);
@@ -406,6 +440,96 @@ class AppState extends ChangeNotifier {
     _farm = farm;
     _expenses = farm.expenses;
     _extraActivities.clear();
+    _removedActivities.clear();
+    _sales.clear();
+    _harvests.clear();
+    notifyListeners();
+  }
+
+  void addTask(FarmTask task) {
+    _farm = _farm.copyWith(tasks: [task, ..._farm.tasks]);
+    notifyListeners();
+  }
+
+  void removeTask(String id) {
+    _farm = _farm.copyWith(
+      tasks: _farm.tasks.where((t) => t.id != id).toList(),
+    );
+    notifyListeners();
+  }
+
+  void removeExpense(String id) {
+    _expenses =
+        (_expenses ?? _farm.expenses).where((e) => e.id != id).toList();
+    notifyListeners();
+  }
+
+  void removeActivity(String id) {
+    _removedActivities.add(id);
+    notifyListeners();
+  }
+
+  void addSale(FarmSale sale) {
+    _sales.insert(0, sale);
+    notifyListeners();
+  }
+
+  void removeSale(String id) {
+    _sales.removeWhere((s) => s.id == id);
+    notifyListeners();
+  }
+
+  void addHarvest(FarmHarvest harvest) {
+    _harvests.insert(0, harvest);
+    notifyListeners();
+  }
+
+  void removeHarvest(String id) {
+    _harvests.removeWhere((h) => h.id == id);
+    notifyListeners();
+  }
+
+  /// Starts or continues the conversation about [product]; returns its id.
+  String sendMessage(Product product, String text) {
+    final id = 'chat-${product.id}';
+    if (_conversations.every((c) => c.id != id)) {
+      _conversations.insert(
+        0,
+        Conversation(
+          id: id,
+          productName: product.name,
+          sellerName: product.sellerName,
+          sellerPhone: product.sellerPhone,
+          messages: const [],
+        ),
+      );
+    }
+    replyTo(id, text);
+    return id;
+  }
+
+  void replyTo(String conversationId, String text) {
+    final index = _conversations.indexWhere((c) => c.id == conversationId);
+    if (index < 0) return;
+    final chat = _conversations.removeAt(index);
+    _conversations.insert(
+      0,
+      Conversation(
+        id: chat.id,
+        productName: chat.productName,
+        sellerName: chat.sellerName,
+        sellerPhone: chat.sellerPhone,
+        messages: [
+          ...chat.messages,
+          ChatMessage(text: text, time: todayLabel()),
+        ],
+      ),
+    );
+    notifyListeners();
+  }
+
+  void toggleFollow(String name) {
+    if (!_following.remove(name)) _following.add(name);
     notifyListeners();
     _saveFarmData();
   }

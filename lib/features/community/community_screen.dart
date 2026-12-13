@@ -10,6 +10,7 @@ import '../../core/widgets/mk_card.dart';
 import '../../core/widgets/mk_image.dart';
 import '../../data/models/post.dart';
 import 'create_post_screen.dart';
+import 'experts_screen.dart';
 import 'post_detail_screen.dart';
 
 class CommunityScreen extends StatefulWidget {
@@ -38,11 +39,11 @@ class _CommunityScreenState extends State<CommunityScreen> {
 
     return Scaffold(
       floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 58),
+        padding: EdgeInsets.zero,
         child: FloatingActionButton.extended(
           heroTag: 'community-create-post',
           onPressed: () => pushScreen(context, const CreatePostScreen()),
-          backgroundColor: AppColors.primary,
+          backgroundColor: AppColors.primaryDark,
           foregroundColor: Colors.white,
           elevation: 2,
           icon: const Icon(Icons.edit_rounded),
@@ -64,6 +65,13 @@ class _CommunityScreenState extends State<CommunityScreen> {
             Text(
               'Uliza maswali, shiriki uzoefu na jifunze kwa wenzako.',
               style: AppText.body,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            MkButton(
+              label: 'Wataalamu wa kilimo na mifugo',
+              icon: Icons.school_outlined,
+              variant: MkButtonVariant.soft,
+              onPressed: () => pushScreen(context, const ExpertsScreen()),
             ),
             const SizedBox(height: AppSpacing.lg),
             SizedBox(

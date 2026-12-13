@@ -31,10 +31,17 @@ class MkButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final (bg, fg, border) = switch (variant) {
       MkButtonVariant.primary => (
+<<<<<<< HEAD
         AppColors.primary,
         Colors.white,
         Colors.transparent,
       ),
+=======
+          AppColors.primaryDark,
+          Colors.white,
+          Colors.transparent,
+        ),
+>>>>>>> 563c58f (ui improved)
       MkButtonVariant.outline => (
         Colors.transparent,
         AppColors.primaryDark,

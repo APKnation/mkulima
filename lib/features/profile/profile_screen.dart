@@ -23,7 +23,9 @@ import '../marketplace/my_listings_screen.dart';
 import '../receipts/agri_receipts_screen.dart';
 import 'favorites_screen.dart';
 import 'notifications_screen.dart';
+import '../messages/messages_screen.dart';
 import 'settings_screen.dart';
+import 'transactions_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -333,6 +335,23 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   const Divider(),
                   _MenuTile(
+                    icon: Icons.forum_outlined,
+                    color: AppColors.primary,
+                    title: 'Ujumbe',
+                    subtitle: '${state.conversations.length} mazungumzo',
+                    onTap: () => pushScreen(context, const MessagesScreen()),
+                  ),
+                  const Divider(),
+                  _MenuTile(
+                    icon: Icons.receipt_long_outlined,
+                    color: AppColors.info,
+                    title: 'Historia ya miamala',
+                    subtitle: 'Mauzo na gharama ulizorekodi',
+                    onTap: () =>
+                        pushScreen(context, const TransactionsScreen()),
+                  ),
+                  const Divider(),
+                  _MenuTile(
                     icon: Icons.add_business_outlined,
                     color: AppColors.info,
                     title: 'Tangaza bidhaa mpya',
@@ -373,9 +392,9 @@ class ProfileScreen extends StatelessWidget {
                     color: AppColors.primary,
                     title: 'Maslahi yangu',
                     subtitle: user.interests.join(' · '),
-                    onTap: () => showAppSnack(
+                    onTap: () => showAppSheet(
                       context,
-                      'Maslahi: ${user.interests.join(', ')}',
+                      child: const _InterestsSheet(),
                     ),
                   ),
                   const Divider(),
@@ -628,6 +647,59 @@ class _EditProfileSheetState extends State<_EditProfileSheet> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _InterestsSheet extends StatelessWidget {
+  const _InterestsSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppScope.of(context);
+    final selected = state.user.interests;
+    final options = {
+      for (final category in state.repo.categories) category.name,
+      ...selected,
+    };
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.page,
+        0,
+        AppSpacing.page,
+        AppSpacing.xxl,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SheetHandle(),
+          const SizedBox(height: AppSpacing.lg),
+          const SheetHeader(
+            title: 'Maslahi yangu',
+            subtitle: 'Gusa ili kuongeza au kuondoa',
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              for (final option in options)
+                FilterChip(
+                  label: Text(option),
+                  selected: selected.contains(option),
+                  onSelected: (on) => state.updateProfile(
+                    state.user.copyWith(
+                      interests: on
+                          ? [...selected, option]
+                          : selected.where((i) => i != option).toList(),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }

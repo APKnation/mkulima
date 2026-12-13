@@ -17,7 +17,7 @@ abstract final class AppColors {
 
   static const ink = Color(0xFF14210D);
   static const inkSoft = Color(0xFF44523C);
-  static const muted = Color(0xFF77856F);
+  static const muted = Color(0xFF5F6D57);
   static const bg = Color(0xFFF6F8F1);
   static const surface = Color(0xFFFFFFFF);
   static const surfaceAlt = Color(0xFFF1F5EC);
@@ -35,25 +35,25 @@ abstract final class AppColors {
   static const heroGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF3F8C10), Color(0xFF255C08)],
+    colors: [primaryDark, primaryDark],
   );
 
   static const goldGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFFF0C34E), Color(0xFFD9A118)],
+    colors: [accent, accent],
   );
 
   static const turquoiseGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF12E8C4), Color(0xFF00A98C)],
+    colors: [Color(0xFF007F6A), Color(0xFF007F6A)],
   );
 
   static const softGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFFF3F9EC), Color(0xFFEAF3E0)],
+    colors: [primarySoft, primarySoft],
   );
 }
 
@@ -268,7 +268,7 @@ ThemeData buildAppTheme() {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.primary,
+        backgroundColor: AppColors.primaryDark,
         foregroundColor: Colors.white,
         elevation: 0,
         minimumSize: const Size.fromHeight(54),

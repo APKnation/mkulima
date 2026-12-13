@@ -19,10 +19,10 @@ class MainShell extends StatefulWidget {
   State<MainShell> createState() => _MainShellState();
 }
 
-class _MainShellState extends State<MainShell>
-    with SingleTickerProviderStateMixin {
+class _MainShellState extends State<MainShell> {
   int _index = 0;
 
+<<<<<<< HEAD
   // ── AI FAB pulse animation ─────────────────────────────────────────────────
   late final AnimationController _fabController;
   late final Animation<double> _pulseAnim;
@@ -47,6 +47,8 @@ class _MainShellState extends State<MainShell>
     super.dispose();
   }
 
+=======
+>>>>>>> 563c58f (ui improved)
   void _select(int index) => setState(() => _index = index);
 
   @override
@@ -64,12 +66,9 @@ class _MainShellState extends State<MainShell>
         children: [
           IndexedStack(index: _index, children: pages),
 
-          // ── Floating AI button ───────────────────────────────────────────
-          Positioned(
-            right: 16,
-            bottom: 12, // right above the bottom navigation bar (Wasifu)
-            child: _AiFab(pulseAnim: _pulseAnim),
-          ),
+          // Shown on Home only, so it never covers other screens' actions.
+          if (_index == 0)
+            const Positioned(right: 16, bottom: 12, child: _AiFab()),
         ],
       ),
       bottomNavigationBar: DecoratedBox(
@@ -147,34 +146,34 @@ class _MainShellState extends State<MainShell>
 // ── Animated AI FAB ───────────────────────────────────────────────────────────
 
 class _AiFab extends StatelessWidget {
-  const _AiFab({required this.pulseAnim});
-
-  final Animation<double> pulseAnim;
+  const _AiFab();
 
   @override
   Widget build(BuildContext context) {
+<<<<<<< HEAD
     return AnimatedBuilder(
       animation: pulseAnim,
       builder: (context, child) {
         return Transform.scale(scale: pulseAnim.value, child: child);
       },
+=======
+    final reduceMotion = MediaQuery.of(context).disableAnimations;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: reduceMotion ? 1.0 : 0.0, end: 1.0),
+      duration: const Duration(milliseconds: 320),
+      curve: Curves.easeOutBack,
+      builder: (context, value, child) =>
+          Transform.scale(scale: value, child: child),
+>>>>>>> 563c58f (ui improved)
       child: Container(
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Color(0xFF499A13), // primary green
-              Color(0xFF00C49A), // turquoise
-            ],
-          ),
+          color: AppColors.primaryDark,
           borderRadius: BorderRadius.circular(32),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF499A13).withValues(alpha: 0.45),
+              color: AppColors.shadow,
               blurRadius: 18,
-              spreadRadius: 2,
-              offset: const Offset(0, 6),
+                offset: const Offset(0, 6),
             ),
           ],
         ),

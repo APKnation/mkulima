@@ -13,7 +13,11 @@ import '../guides/guides_screen.dart';
 import '../marketplace/product_detail_screen.dart';
 import '../prices/price_widgets.dart';
 import '../prices/prices_screen.dart';
+<<<<<<< HEAD
 import 'subcategory_detail_screen.dart';
+=======
+import 'subcategory_screen.dart';
+>>>>>>> 563c58f (ui improved)
 
 class CategoryDetailScreen extends StatefulWidget {
   const CategoryDetailScreen({super.key, required this.categoryId});
@@ -234,6 +238,52 @@ class _ProductsTab extends StatelessWidget {
       children: [
         Text(category.description, style: AppText.body),
         const SizedBox(height: AppSpacing.lg),
+        Text('Chagua aina', style: AppText.h3),
+        const SizedBox(height: AppSpacing.sm),
+        SizedBox(
+          height: 112,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: category.subcategories.length,
+            separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.sm),
+            itemBuilder: (context, index) {
+              final sub = category.subcategories[index];
+              return SizedBox(
+                width: 100,
+                child: MkCard(
+                  padding: EdgeInsets.zero,
+                  shadow: AppShadows.soft,
+                  onTap: () => pushScreen(
+                    context,
+                    SubcategoryScreen(
+                      categoryId: category.id,
+                      subcategoryId: sub.id,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(child: MkImage(asset: sub.imageAsset)),
+                      Padding(
+                        padding: const EdgeInsets.all(AppSpacing.xs),
+                        child: Text(
+                          sub.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: AppText.label,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        Text('Bidhaa sokoni', style: AppText.h3),
+        const SizedBox(height: AppSpacing.sm),
         SizedBox(
           height: 36,
           child: ListView(
@@ -349,10 +399,10 @@ class _PricesTab extends StatelessWidget {
       ),
       children: [
         MkPill(
-          label: 'Bei zilizothibitishwa na maafisa wa soko',
-          icon: Icons.verified_rounded,
-          foreground: AppColors.success,
-          background: AppColors.successSoft,
+          label: 'Bei za mfano: thibitisha sokoni',
+          icon: Icons.info_outline_rounded,
+          foreground: const Color(0xFF6A4A05),
+          background: AppColors.accentSoft,
         ),
         const SizedBox(height: AppSpacing.md),
         MkCard(

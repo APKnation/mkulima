@@ -8,6 +8,7 @@ import '../../core/widgets/badges.dart';
 import '../../core/widgets/mk_button.dart';
 import '../../core/widgets/mk_card.dart';
 import '../../data/models/farm.dart';
+import 'farm_records_screen.dart';
 import 'farm_register_screen.dart';
 
 class FarmScreen extends StatelessWidget {
@@ -153,7 +154,7 @@ class FarmScreen extends StatelessWidget {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(AppRadius.pill),
                         child: LinearProgressIndicator(
-                          value: progress == 0.0 ? 0.25 : progress,
+                          value: progress,
                           minHeight: 6,
                           backgroundColor: Colors.white24,
                           valueColor: const AlwaysStoppedAnimation(
@@ -163,7 +164,7 @@ class FarmScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Umebakiwa na hatua chache kukamilisha mzunguko wa faida ya zao lako!',
+                        'Kamilisha kazi zilizobaki ili shamba lisirudi nyuma.',
                         style: AppText.overline.copyWith(color: Colors.white70),
                       ),
                     ],
@@ -223,10 +224,15 @@ class FarmScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
+<<<<<<< HEAD
                           'Kuchelewa kuweka mbolea au kupulizia dawa kunaweza kupunguza hadi 30% ya mavuno yako ya msimu!',
                           style: AppText.small.copyWith(
                             color: const Color(0xFF523B02),
                           ),
+=======
+                          'Kuchelewa kuweka mbolea au kupulizia dawa kunaweza kupunguza mavuno yako.',
+                          style: AppText.small.copyWith(color: const Color(0xFF523B02)),
+>>>>>>> 563c58f (ui improved)
                         ),
                       ],
                     ),
@@ -309,6 +315,13 @@ class FarmScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
+          MkButton(
+            label: 'Kumbukumbu zote: gharama, mavuno na mauzo',
+            icon: Icons.menu_book_outlined,
+            variant: MkButtonVariant.soft,
+            onPressed: () => pushScreen(context, const FarmRecordsScreen()),
+          ),
+          const SizedBox(height: AppSpacing.lg),
           Row(
             children: [
               Expanded(child: Text('Mavuno na mauzo', style: AppText.h2)),
@@ -383,8 +396,15 @@ class FarmScreen extends StatelessWidget {
               Text('Gharama za hivi karibuni', style: AppText.h2),
               const Spacer(),
               TextButton.icon(
+<<<<<<< HEAD
                 onPressed: () =>
                     showAppSheet(context, child: const _AddExpenseSheet()),
+=======
+                onPressed: () => showAppSheet(
+                  context,
+                  child: const AddExpenseSheet(),
+                ),
+>>>>>>> 563c58f (ui improved)
                 icon: const Icon(Icons.add_rounded, size: 18),
                 label: const Text('Ongeza'),
               ),
@@ -411,8 +431,15 @@ class FarmScreen extends StatelessWidget {
             children: [
               Expanded(child: Text('Shughuli za shambani', style: AppText.h2)),
               TextButton.icon(
+<<<<<<< HEAD
                 onPressed: () =>
                     showAppSheet(context, child: const _AddActivitySheet()),
+=======
+                onPressed: () => showAppSheet(
+                  context,
+                  child: const AddActivitySheet(),
+                ),
+>>>>>>> 563c58f (ui improved)
                 icon: const Icon(Icons.add_rounded, size: 18),
                 label: const Text('Ongeza'),
               ),
@@ -699,6 +726,7 @@ class _ActivityRow extends StatelessWidget {
   }
 }
 
+<<<<<<< HEAD
 class _RecordMetric extends StatelessWidget {
   const _RecordMetric({
     required this.label,
@@ -883,12 +911,16 @@ class _AddFarmRecordSheetState extends State<_AddFarmRecordSheet> {
 
 class _AddExpenseSheet extends StatefulWidget {
   const _AddExpenseSheet();
+=======
+class AddExpenseSheet extends StatefulWidget {
+  const AddExpenseSheet({super.key});
+>>>>>>> 563c58f (ui improved)
 
   @override
-  State<_AddExpenseSheet> createState() => _AddExpenseSheetState();
+  State<AddExpenseSheet> createState() => _AddExpenseSheetState();
 }
 
-class _AddExpenseSheetState extends State<_AddExpenseSheet> {
+class _AddExpenseSheetState extends State<AddExpenseSheet> {
   final _title = TextEditingController();
   final _amount = TextEditingController();
   String _category = 'Mbolea';
@@ -996,14 +1028,14 @@ class _AddExpenseSheetState extends State<_AddExpenseSheet> {
   }
 }
 
-class _AddActivitySheet extends StatefulWidget {
-  const _AddActivitySheet();
+class AddActivitySheet extends StatefulWidget {
+  const AddActivitySheet({super.key});
 
   @override
-  State<_AddActivitySheet> createState() => _AddActivitySheetState();
+  State<AddActivitySheet> createState() => _AddActivitySheetState();
 }
 
-class _AddActivitySheetState extends State<_AddActivitySheet> {
+class _AddActivitySheetState extends State<AddActivitySheet> {
   final _title = TextEditingController();
   final _note = TextEditingController();
   String _type = 'kupanda';

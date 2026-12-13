@@ -1,6 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../categories/subcategory_screen.dart';
+import '../messages/messages_screen.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/formatters.dart';
@@ -334,7 +336,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       color: AppColors.surfaceAlt,
                       shadow: const [],
                       padding: const EdgeInsets.all(AppSpacing.md),
-                      onTap: null,
+                      onTap: () => pushScreen(
+                        context,
+                        SubcategoryScreen(
+                          categoryId: product.categoryId,
+                          subcategoryId: product.subcategoryId,
+                        ),
+                      ),
                       child: Row(
                         children: [
                           Icon(
@@ -543,7 +551,7 @@ class _ContactSheetState extends State<_ContactSheet> {
             ),
             const SizedBox(height: AppSpacing.lg),
             MkButton(
-              label: 'Tuma ujumbe',
+              label: 'Hifadhi ujumbe',
               icon: Icons.send_rounded,
               onPressed: () {
                 if (_message.text.trim().length < 4) {
@@ -555,14 +563,21 @@ class _ContactSheetState extends State<_ContactSheet> {
                   );
                   return;
                 }
-                Navigator.of(context).pop();
-                showAppSnack(context, 'Ujumbe wako umetumwa kwa mfuzaji');
+                final id = AppScope.read(context)
+                    .sendMessage(product, _message.text.trim());
+                final navigator = Navigator.of(context);
+                navigator.pop();
+                navigator.push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => ChatScreen(conversationId: id),
+                  ),
+                );
               },
             ),
             const SizedBox(height: AppSpacing.sm),
             Center(
               child: Text(
-                'Majibu huja kwa ujumbe au simu. Hakikisha bidhaa kabla ya malipo.',
+                'Kwa jibu la haraka piga simu. Hakikisha bidhaa kabla ya malipo.',
                 textAlign: TextAlign.center,
                 style: AppText.small,
               ),

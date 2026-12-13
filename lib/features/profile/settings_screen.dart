@@ -5,6 +5,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/ui_helpers.dart';
 import '../../core/widgets/mk_button.dart';
 import '../../core/widgets/mk_card.dart';
+import 'privacy_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -166,15 +167,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   title: Text('Sera ya faragha', style: AppText.bodyStrong),
                   trailing: const Icon(
-                    Icons.open_in_new_rounded,
+                    Icons.chevron_right_rounded,
                     size: 18,
                     color: AppColors.muted,
                   ),
-                  onTap: () => showAppSnack(
-                    context,
-                    'Sera ya faragha itafunguka kwenye kivinjari',
-                    icon: Icons.open_in_new_rounded,
-                  ),
+                  onTap: () => pushScreen(context, const PrivacyScreen()),
                 ),
               ],
             ),
@@ -212,8 +209,13 @@ class _LanguageSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const languages = [
+<<<<<<< HEAD
       ('sw', 'Kiswahili', 'Lugha chaguomsingi ya Mkulima'),
       ('en', 'English', 'English language version'),
+=======
+      ('Kiswahili', 'Lugha chaguomsingi ya Mkulima'),
+      ('English', 'Inakuja: tafsiri bado haijakamilika'),
+>>>>>>> 563c58f (ui improved)
     ];
     return SafeArea(
       child: Padding(
@@ -245,7 +247,12 @@ class _LanguageSheet extends StatelessWidget {
                         color: AppColors.primary,
                       )
                     : null,
+<<<<<<< HEAD
                 onTap: () => Navigator.of(context).pop(code),
+=======
+                enabled: lang == 'Kiswahili',
+                onTap: () => Navigator.of(context).pop(lang),
+>>>>>>> 563c58f (ui improved)
               ),
           ],
         ),
